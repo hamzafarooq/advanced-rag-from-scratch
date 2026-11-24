@@ -1,0 +1,1122 @@
+{
+ "_about": "Golden questions for chapter 7. Every 10-K figure is quoted from the filing; key facts are regexes (a fact passes when at least `min` patterns match). Six questions (a1-a3, w1, w2 and part of a2) come from the multi-agent-course Module 4 golden set. Web questions are scored on their 10-K fact only, because the web half changes with the date. Facts marked asked=false are supporting figures the question does not ask for; an answer counts as right when every asked fact passes.",
+ "questions": [
+  {
+   "id": "s1",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What was Lyft's total revenue in 2022?",
+   "key_facts": [
+    {
+     "fact": "revenue 2022",
+     "accept": [
+      "4[.,]095",
+      "4\\.1\\s?billion"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     77,
+     "Revenue $ 4,095,135"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What was Uber's revenue in 2021?",
+   "key_facts": [
+    {
+     "fact": "revenue 2021",
+     "accept": [
+      "17[.,]455",
+      "17\\.5\\s?billion"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "Revenue | $ | 11,139 | $ | 17,455"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How much did Lyft spend on research and development in 2021?",
+   "key_facts": [
+    {
+     "fact": "R&D 2021",
+     "accept": [
+      "911[.,]9",
+      "912\\s?million"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     77,
+     "Research and development 856,777 911,946 909,126"
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How many trips were completed on Uber's platform in 2021?",
+   "key_facts": [
+    {
+     "fact": "trips 2021",
+     "accept": [
+      "6[.,]368",
+      "6\\.37?\\s?billion"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "Trips (2) 5,025 | 6,368"
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What were Uber's Gross Bookings in 2021?",
+   "key_facts": [
+    {
+     "fact": "gross bookings 2021",
+     "accept": [
+      "90[.,]4"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "Gross Bookings (2) $ | 57,897 | $ | 90,415"
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What was Lyft's net loss in 2020?",
+   "key_facts": [
+    {
+     "fact": "net loss 2020",
+     "accept": [
+      "1[.,]75[23]",
+      "1\\.75\\s?billion"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     77,
+     "Net loss $ (1,584,511) $ (1,062,144) $ (1,752,857)"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How many Active Riders did Lyft have in the fourth quarter of 2022?",
+   "key_facts": [
+    {
+     "fact": "active riders Q4 2022",
+     "accept": [
+      "20[.,]358",
+      "20\\.4\\s?million"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     55,
+     "Three Months Ended December 31 20,358 18,728 12,552"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How many employees did Uber have at the end of 2021?",
+   "key_facts": [
+    {
+     "fact": "employees",
+     "accept": [
+      "29[.,]300"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     10,
+     "approximately 29,300 employees globally"
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How much did Uber pay to acquire Drizly?",
+   "key_facts": [
+    {
+     "fact": "Drizly price",
+     "accept": [
+      "943"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     143,
+     "consideration transferred for Drizly was approximately $ 943 million"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "kind": "single",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How much cash and cash equivalents did Lyft hold at the end of 2022?",
+   "key_facts": [
+    {
+     "fact": "cash 2022",
+     "accept": [
+      "281[.,]0?9",
+      "281[.,]1",
+      "281\\s?million"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     70,
+     "cash and cash equivalents of approximately $281.1 million"
+    ]
+   ]
+  },
+  {
+   "id": "o1",
+   "kind": "single",
+   "routes": [
+    "openai_docs"
+   ],
+   "web": false,
+   "question": "According to OpenAI's agents guide, what are the core components of an agent?",
+   "key_facts": [
+    {
+     "fact": "components",
+     "accept": [
+      "(?i)\\bmodel",
+      "(?i)\\btools?\\b",
+      "(?i)instructions"
+     ],
+     "min": 3
+    }
+   ],
+   "quotes": [
+    [
+     "OpenAI guide",
+     7,
+     "01 Model ... 02 Tools ... 03 Instructions"
+    ]
+   ]
+  },
+  {
+   "id": "o2",
+   "kind": "single",
+   "routes": [
+    "openai_docs"
+   ],
+   "web": false,
+   "question": "What types of tools does OpenAI's agents guide say agents need?",
+   "key_facts": [
+    {
+     "fact": "tool types",
+     "accept": [
+      "(?i)\\bdata\\b",
+      "(?i)\\baction\\b",
+      "(?i)orchestration"
+     ],
+     "min": 3
+    }
+   ],
+   "quotes": [
+    [
+     "OpenAI guide",
+     9,
+     "agents need three types of tools: Data ... Action ... Orchestration"
+    ]
+   ]
+  },
+  {
+   "id": "o3",
+   "kind": "single",
+   "routes": [
+    "openai_docs"
+   ],
+   "web": false,
+   "question": "Which multi-agent patterns does OpenAI's agents guide describe?",
+   "key_facts": [
+    {
+     "fact": "patterns",
+     "accept": [
+      "(?i)manager",
+      "(?i)decentrali[sz]ed"
+     ],
+     "min": 2
+    }
+   ],
+   "quotes": [
+    [
+     "OpenAI guide",
+     17,
+     "Manager (agents as tools) ... Decentralized (agents handing off to agents)"
+    ]
+   ]
+  },
+  {
+   "id": "o4",
+   "kind": "single",
+   "routes": [
+    "openai_docs"
+   ],
+   "web": false,
+   "question": "When does OpenAI's agents guide say an agent should hand control to a human?",
+   "key_facts": [
+    {
+     "fact": "triggers",
+     "accept": [
+      "(?i)failure threshold|exceed\\w* (the )?(retry|failure)|retries",
+      "(?i)high[- ]risk"
+     ],
+     "min": 2
+    }
+   ],
+   "quotes": [
+    [
+     "OpenAI guide",
+     31,
+     "Exceeding failure thresholds ... High-risk actions"
+    ]
+   ]
+  },
+  {
+   "id": "o5",
+   "kind": "single",
+   "routes": [
+    "openai_docs"
+   ],
+   "web": false,
+   "question": "How does OpenAI's agents guide recommend choosing a model for an agent?",
+   "key_facts": [
+    {
+     "fact": "approach",
+     "accept": [
+      "(?i)evals?|baseline",
+      "(?i)most capable|best model",
+      "(?i)smaller"
+     ],
+     "min": 2
+    }
+   ],
+   "quotes": [
+    [
+     "OpenAI guide",
+     8,
+     "build your agent prototype with the most capable model ... try swapping in smaller models"
+    ]
+   ]
+  },
+  {
+   "id": "o6",
+   "kind": "single",
+   "routes": [
+    "openai_docs"
+   ],
+   "web": false,
+   "question": "What does a relevance classifier do, according to OpenAI's agents guide?",
+   "key_facts": [
+    {
+     "fact": "purpose",
+     "accept": [
+      "(?i)off[- ]topic|scope|irrelevant"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "OpenAI guide",
+     26,
+     "Ensures agent responses stay within the intended scope by flagging off-topic queries"
+    ]
+   ]
+  },
+  {
+   "id": "c1",
+   "kind": "compound",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What was Uber's revenue in 2021, and what was Lyft's revenue in 2021?",
+   "key_facts": [
+    {
+     "fact": "uber",
+     "accept": [
+      "17[.,]455",
+      "17\\.5\\s?billion"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "lyft",
+     "accept": [
+      "3[.,]208",
+      "3\\.2\\s?billion"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "17,455"
+    ],
+    [
+     "Lyft 10-K FY2021",
+     null,
+     "Revenue 3,208,323"
+    ]
+   ]
+  },
+  {
+   "id": "c2",
+   "kind": "compound",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How many Active Riders did Lyft have in the fourth quarter of 2020, and in the fourth quarter of 2022?",
+   "key_facts": [
+    {
+     "fact": "Q4 2020",
+     "accept": [
+      "12[.,]55"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "Q4 2022",
+     "accept": [
+      "20[.,]35",
+      "20\\.4\\s?million"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     55,
+     "Three Months Ended December 31 20,358 18,728 12,552"
+    ]
+   ]
+  },
+  {
+   "id": "c3",
+   "kind": "compound",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What were Uber's research and development expenses in 2020 and in 2021?",
+   "key_facts": [
+    {
+     "fact": "2020",
+     "accept": [
+      "2[.,]205",
+      "2\\.2\\s?billion"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "2021",
+     "accept": [
+      "2[.,]054",
+      "2\\.05\\s?billion"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     56,
+     "Research and development | 2,205 | 2,054"
+    ]
+   ]
+  },
+  {
+   "id": "c4",
+   "kind": "compound",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How much did Uber pay for Transplace, and how much for Drizly?",
+   "key_facts": [
+    {
+     "fact": "Transplace",
+     "accept": [
+      "2\\.3\\s?(billion|bn|B)\\b",
+      "2,300"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "Drizly",
+     "accept": [
+      "943"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     144,
+     "consideration transferred for Transplace was $ 2.3 billion"
+    ],
+    [
+     "Uber 10-K FY2021",
+     143,
+     "Drizly was approximately $ 943 million"
+    ]
+   ]
+  },
+  {
+   "id": "c5",
+   "kind": "compound",
+   "routes": [
+    "filings_10k",
+    "openai_docs"
+   ],
+   "web": false,
+   "question": "What was Lyft's net loss in 2022, and what are the core components of an agent according to OpenAI's agents guide?",
+   "key_facts": [
+    {
+     "fact": "net loss 2022",
+     "accept": [
+      "1[.,]58[45]",
+      "1\\.58\\s?billion",
+      "1\\.6\\s?billion"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "components",
+     "accept": [
+      "(?i)\\bmodel",
+      "(?i)\\btools?\\b",
+      "(?i)instructions"
+     ],
+     "min": 3
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     77,
+     "Net loss $ (1,584,511)"
+    ],
+    [
+     "OpenAI guide",
+     7,
+     "Model ... Tools ... Instructions"
+    ]
+   ]
+  },
+  {
+   "id": "c6",
+   "kind": "compound",
+   "routes": [
+    "filings_10k",
+    "openai_docs"
+   ],
+   "web": false,
+   "question": "How many employees did Uber have at the end of 2021, and what two categories of orchestration does OpenAI's agents guide describe?",
+   "key_facts": [
+    {
+     "fact": "employees",
+     "accept": [
+      "29[.,]300"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "categories",
+     "accept": [
+      "(?i)single[- ]agent",
+      "(?i)multi[- ]agent"
+     ],
+     "min": 2
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     10,
+     "approximately 29,300 employees"
+    ],
+    [
+     "OpenAI guide",
+     13,
+     "Single-agent systems ... Multi-agent systems"
+    ]
+   ]
+  },
+  {
+   "id": "c7",
+   "kind": "compound",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How many Monthly Active Platform Consumers (MAPCs) did Uber have in the fourth quarter of 2020 and of 2021?",
+   "key_facts": [
+    {
+     "fact": "2020",
+     "accept": [
+      "\\b93\\b"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "2021",
+     "accept": [
+      "\\b118\\b"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "MAPCs (2), (3) 93 | 118"
+    ]
+   ]
+  },
+  {
+   "id": "c8",
+   "kind": "compound",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What was Lyft's revenue in 2019, and what was it in 2022?",
+   "key_facts": [
+    {
+     "fact": "2019",
+     "accept": [
+      "3[.,]61[56]",
+      "3\\.6\\s?billion"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "2022",
+     "accept": [
+      "4[.,]095",
+      "4\\.1\\s?billion"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2020",
+     59,
+     "Revenue $ 2,364,681 $ 3,615,960"
+    ],
+    [
+     "Lyft 10-K FY2022",
+     77,
+     "Revenue $ 4,095,135"
+    ]
+   ]
+  },
+  {
+   "id": "a1",
+   "kind": "chained",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "According to Uber's 2021 10-K, which freight logistics company did Uber acquire in 2021, how much did Uber pay for it, and what percentage of Uber's 2021 revenue was that price?",
+   "key_facts": [
+    {
+     "fact": "company",
+     "accept": [
+      "Transplace"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "price",
+     "accept": [
+      "2\\.30?\\s?(billion|bn|B)\\b",
+      "2,300"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "percent",
+     "accept": [
+      "13\\.1[4-9]",
+      "13\\.[12]\\s?%"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     144,
+     "Transplace was $ 2.3 billion"
+    ],
+    [
+     "Uber 10-K FY2021",
+     53,
+     "17,455"
+    ]
+   ]
+  },
+  {
+   "id": "a2",
+   "kind": "chained",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "Which company reported higher annual revenue in its 10-K: Uber (2021) or Lyft (2022)? For that company, find its research and development expense for the same year and express it as a percentage of its revenue.",
+   "key_facts": [
+    {
+     "fact": "uber revenue",
+     "accept": [
+      "17[.,]455",
+      "17\\.46"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "lyft revenue",
+     "accept": [
+      "4[.,]095"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "R&D",
+     "accept": [
+      "2[.,]054"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "percent",
+     "accept": [
+      "11\\.7[67]",
+      "11\\.8\\s?%"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     56,
+     "Research and development | 2,205 | 2,054"
+    ]
+   ]
+  },
+  {
+   "id": "a3",
+   "kind": "chained",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "According to Lyft's 2022 10-K, what was Lyft's long-term debt, net of current portion, at December 31, 2022, and what percentage of Lyft's 2022 revenue is that?",
+   "key_facts": [
+    {
+     "fact": "debt",
+     "accept": [
+      "803[.,]2"
+     ],
+     "min": 1
+    },
+    {
+     "fact": "percent",
+     "accept": [
+      "19\\.6"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     113,
+     "Total long-term debt $ 803,207"
+    ]
+   ]
+  },
+  {
+   "id": "a4",
+   "kind": "chained",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "By what percentage did Lyft's revenue grow from 2020 to 2022?",
+   "key_facts": [
+    {
+     "fact": "2020",
+     "accept": [
+      "2[.,]36[45]",
+      "2\\.36\\s?billion"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "2022",
+     "accept": [
+      "4[.,]095",
+      "4\\.1\\s?billion"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "growth",
+     "accept": [
+      "73\\.[12]",
+      "73\\s?%"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     77,
+     "4,095,135 3,208,323 2,364,681"
+    ]
+   ]
+  },
+  {
+   "id": "a5",
+   "kind": "chained",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "By what percentage did Uber's Gross Bookings grow from 2020 to 2021?",
+   "key_facts": [
+    {
+     "fact": "2020",
+     "accept": [
+      "57[.,]89",
+      "57\\.9\\s?billion"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "2021",
+     "accept": [
+      "90[.,]4"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "growth",
+     "accept": [
+      "56(\\.[12]\\d*)?\\s?%"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "Gross Bookings $ 57,897 $ 90,415 56 %"
+    ]
+   ]
+  },
+  {
+   "id": "a6",
+   "kind": "chained",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "How many times larger was Uber's 2021 revenue than Lyft's 2021 revenue?",
+   "key_facts": [
+    {
+     "fact": "uber",
+     "accept": [
+      "17[.,]455",
+      "17\\.5\\s?billion"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "lyft",
+     "accept": [
+      "3[.,]208",
+      "3\\.2\\s?billion"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "ratio",
+     "accept": [
+      "5\\.4\\d*"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "17,455"
+    ],
+    [
+     "Lyft 10-K FY2022",
+     77,
+     "3,208,323"
+    ]
+   ]
+  },
+  {
+   "id": "a7",
+   "kind": "chained",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What was Lyft's net loss in 2022 as a percentage of its 2022 revenue?",
+   "key_facts": [
+    {
+     "fact": "net loss",
+     "accept": [
+      "1[.,]58[45]",
+      "1\\.58\\s?billion"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "revenue",
+     "accept": [
+      "4[.,]095",
+      "4\\.1\\s?billion"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "percent",
+     "accept": [
+      "38\\.[67]"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Lyft 10-K FY2022",
+     77,
+     "Revenue $ 4,095,135 ... Net loss $ (1,584,511)"
+    ]
+   ]
+  },
+  {
+   "id": "a8",
+   "kind": "chained",
+   "routes": [
+    "filings_10k"
+   ],
+   "web": false,
+   "question": "What was Uber's 2021 revenue per employee?",
+   "key_facts": [
+    {
+     "fact": "revenue",
+     "accept": [
+      "17[.,]455",
+      "17\\.5\\s?billion"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "employees",
+     "accept": [
+      "29[.,]300"
+     ],
+     "min": 1,
+     "asked": false
+    },
+    {
+     "fact": "per employee",
+     "accept": [
+      "59[56][.,]?\\d*\\s?(thousand|k|,\\d{3})",
+      "0\\.6\\s?million",
+      "\\$59[56]"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     10,
+     "approximately 29,300 employees"
+    ],
+    [
+     "Uber 10-K FY2021",
+     53,
+     "17,455"
+    ]
+   ]
+  },
+  {
+   "id": "w1",
+   "kind": "web",
+   "routes": [
+    "filings_10k",
+    "web"
+   ],
+   "web": true,
+   "question": "Uber reported its 2021 revenue in its 10-K. Using Uber's current market cap from the web, what is its approximate price-to-sales ratio against that 2021 revenue?",
+   "key_facts": [
+    {
+     "fact": "revenue",
+     "accept": [
+      "17[.,]455",
+      "17\\.46"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "17,455"
+    ]
+   ]
+  },
+  {
+   "id": "w2",
+   "kind": "web",
+   "routes": [
+    "filings_10k",
+    "web"
+   ],
+   "web": true,
+   "question": "According to its FY2021 10-K, how many MAPCs did Uber have in Q4 2021? How many MAPCs has Uber reported most recently, according to the web?",
+   "key_facts": [
+    {
+     "fact": "Q4 2021",
+     "accept": [
+      "\\b118\\b"
+     ],
+     "min": 1
+    }
+   ],
+   "quotes": [
+    [
+     "Uber 10-K FY2021",
+     53,
+     "MAPCs 93 | 118"
+    ]
+   ]
+  }
+ ]
+}

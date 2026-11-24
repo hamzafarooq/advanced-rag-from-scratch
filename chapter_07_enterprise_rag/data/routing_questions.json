@@ -1,0 +1,202 @@
+[
+ {
+  "question": "What are the core components of an AI agent?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "When should I split one agent into several agents?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What is the manager pattern for orchestrating agents?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "How do handoffs between agents work?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What kinds of guardrails should an agent have?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "How should I write instructions for an agent?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "When should an agent escalate to a human?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What is a tool safeguard rating?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "Should I start an agent prototype with a small model or a large one?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What counts as an agent and what doesn't?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What was Lyft's revenue in 2021?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "How many employees did Uber have at the end of 2021?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What risks does Uber list about drivers being classified as employees?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "How much did Lyft spend on sales and marketing in 2022?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What acquisitions did Uber complete in 2021?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "How did COVID-19 affect Lyft's Active Riders in 2020?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What was Uber's net loss in 2021?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "How much long-term debt did Lyft have at the end of 2022?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What insurance costs does Lyft describe in its annual report?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "How many cities does Uber operate in?",
+  "route": "10K_FILINGS",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What is the weather in Paris today?",
+  "route": "WEB_SEARCH",
+  "difficulty": "clear"
+ },
+ {
+  "question": "Who won the most recent FIFA World Cup?",
+  "route": "WEB_SEARCH",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What is Uber's stock price right now?",
+  "route": "WEB_SEARCH",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What did Lyft report for its most recent quarter?",
+  "route": "WEB_SEARCH",
+  "difficulty": "clear"
+ },
+ {
+  "question": "What is the population of Toronto?",
+  "route": "WEB_SEARCH",
+  "difficulty": "clear"
+ },
+ {
+  "question": "Which LLMs were released this month?",
+  "route": "WEB_SEARCH",
+  "difficulty": "clear"
+ },
+ {
+  "question": "How much did the ride-hailing company with the pink mustache lose in 2020?",
+  "route": "10K_FILINGS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "What does the company behind Postmates say about competition?",
+  "route": "10K_FILINGS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "How do agents decide when a task is finished?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "Is a sentiment classifier an agent?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "What did Uber's revenue look like in 2025?",
+  "route": "WEB_SEARCH",
+  "difficulty": "hard"
+ },
+ {
+  "question": "How does Lyft's 2022 annual report describe its use of autonomous vehicles?",
+  "route": "10K_FILINGS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "What tools would a refund agent need?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "What is the risk rating approach for agent actions that move money?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "What were the driver earnings protections in California's Proposition 22?",
+  "route": "10K_FILINGS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "What is the current market cap of Lyft?",
+  "route": "WEB_SEARCH",
+  "difficulty": "hard"
+ },
+ {
+  "question": "How many rides did Uber's platform complete in 2021?",
+  "route": "10K_FILINGS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "What does OpenAI say about using smaller models to cut cost?",
+  "route": "OPENAI_DOCS",
+  "difficulty": "hard"
+ },
+ {
+  "question": "Who is the current CEO of Lyft?",
+  "route": "WEB_SEARCH",
+  "difficulty": "hard"
+ },
+ {
+  "question": "How did Uber account for its investment in Didi?",
+  "route": "10K_FILINGS",
+  "difficulty": "hard"
+ }
+]

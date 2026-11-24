@@ -1,103 +1,45 @@
-"""Unified Enterprise RAG pipeline (Chapter 7, §7.5).
+"""Routing, caching, and rewriting in one async pipeline (chapter 7.5).
 
-Wires the agentic router, semantic cache, and query rewriter / decomposer
-into a single async entry-point. The order is:
-
-1. Cache check (paraphrase-aware)
-2. Time-sensitivity bypass (always go to web for "today", "latest", etc.)
-3. Routing
-4. Rewriting
-5. Decomposition
-6. Per-sub-query retrieval
-7. Grounded synthesis
-8. Cache store
+Order: cache check -> rewrite -> decompose -> route and retrieve every sub-question in
+parallel -> one grounded answer -> cache store. A time-sensitive question skips the cache
+in both directions but still goes through routing, which decides where to search.
+Decomposition comes before routing, so each sub-question goes to its own source.
 """
 
 from __future__ import annotations
 
-from qdrant_client import AsyncQdrantClient
+import asyncio
 
-from agentic_router import (
-    COLLECTIONS,
-    get_text_embedding,
-    rag_formatted_response,
-    route_query,
-    search_web,
-)
-from query_rewriter import decompose_query, rewrite_query
-from semantic_cache import SemanticCaching, is_time_sensitive
+from agentic_router import grounded_answer, retrieve, route_query
+from query_rewriter import DECOMPOSE, decompose_query, rewrite_query
 
 
-async def enterprise_rag_pipeline(
-    user_query: str,
-    cache: SemanticCaching,
-    qdrant: AsyncQdrantClient,
-    *,
-    conversation_history: list[tuple[str, str]] | None = None,
-) -> dict:
-    result = {
-        "query": user_query,
-        "rewritten_query": None,
-        "sub_queries": None,
-        "route": None,
-        "reason": None,
-        "cache_hit": False,
-        "time_sensitive": False,
-        "answer": None,
-    }
+async def route_and_retrieve(sub_question, qdrant, encoder, usage, k):
+    decision = await asyncio.to_thread(route_query, sub_question, usage=usage)
+    passages = await asyncio.to_thread(retrieve, decision["route"], sub_question, qdrant, encoder, k)
+    return {"sub_question": sub_question, "route": decision["route"], "passages": passages}
 
-    # 1. Cache check
-    hit, cached_answer, embedding, _sim, _idx = cache.check_cache(user_query)
-    if hit:
-        result["cache_hit"] = True
-        result["answer"] = cached_answer
-        return result
 
-    # 2. Time-sensitivity bypass
-    if is_time_sensitive(user_query):
-        result["time_sensitive"] = True
-        result["answer"] = rag_formatted_response(user_query, search_web(user_query))
-        return result
+async def answer(question, qdrant, encoder, cache=None, history=None, usage=None,
+                 k=4, parallel=True, decompose_prompt=DECOMPOSE):
+    # The same follow-up text can mean different things in different conversations.
+    use_cache = cache is not None and not history and not cache.is_time_sensitive(question)
+    if use_cache:
+        hit = cache.lookup(question)
+        if hit:
+            return {"answer": hit["answer"], "cache_hit": True, "matched": hit["question"]}
 
-    # 3. Route
-    route = route_query(user_query)
-    result["route"] = route["action"]
-    result["reason"] = route["reason"]
-
-    # Trivial direct answers from the router
-    if route.get("answer"):
-        result["answer"] = route["answer"]
-        cache.add_to_cache(user_query, result["answer"], embedding)
-        return result
-
-    # 4. Rewrite
-    rewritten = rewrite_query(user_query, conversation_history)
-    result["rewritten_query"] = rewritten
-
-    # 5. Decompose
-    sub_queries = decompose_query(rewritten)
-    result["sub_queries"] = sub_queries
-
-    # 6. Retrieve per sub-query
-    action = route["action"]
-    all_context: list[str] = []
-
-    if action == "WEB_SEARCH":
-        for sq in sub_queries:
-            all_context.extend(search_web(sq))
+    standalone = await asyncio.to_thread(rewrite_query, question, history, usage=usage) if history else question
+    sub_questions = await asyncio.to_thread(decompose_query, standalone, usage=usage, prompt=decompose_prompt)
+    jobs = [route_and_retrieve(s, qdrant, encoder, usage, k) for s in sub_questions]
+    if parallel:
+        lookups = await asyncio.gather(*jobs)
     else:
-        collection = COLLECTIONS[action]
-        for sq in sub_queries:
-            sq_embedding = get_text_embedding(sq)
-            hits = await qdrant.query_points(
-                collection_name=collection, query=sq_embedding, limit=3
-            )
-            all_context.extend(p.payload["content"] for p in hits.points)
-
-    # 7. Synthesize grounded answer
-    result["answer"] = rag_formatted_response(user_query, all_context)
-
-    # 8. Cache
-    cache.add_to_cache(user_query, result["answer"], embedding)
-
-    return result
+        lookups = [await job for job in jobs]
+    passages = [p for lookup in lookups for p in lookup["passages"]]
+    text = await asyncio.to_thread(grounded_answer, standalone, passages, usage=usage)
+    if use_cache:
+        cache.store(question, text)
+    return {"answer": text, "cache_hit": False, "standalone": standalone,
+            "lookups": [{k: v for k, v in l.items() if k != "passages"} for l in lookups],
+            "passages": passages}

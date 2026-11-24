@@ -1,0 +1,186 @@
+{
+ "paraphrases": [
+  {
+   "a": "What was Lyft's revenue in 2022?",
+   "b": "How much revenue did Lyft bring in during 2022?"
+  },
+  {
+   "a": "What was Uber's revenue in 2021?",
+   "b": "How much money did Uber make in revenue in 2021?"
+  },
+  {
+   "a": "How many employees did Uber have at the end of 2021?",
+   "b": "What was Uber's headcount at year-end 2021?"
+  },
+  {
+   "a": "What are the core components of an agent?",
+   "b": "Which building blocks make up an AI agent?"
+  },
+  {
+   "a": "When should an agent hand control to a human?",
+   "b": "In what situations should an agent escalate to a person?"
+  },
+  {
+   "a": "How much did Uber pay for Drizly?",
+   "b": "What was the purchase price of Drizly for Uber?"
+  },
+  {
+   "a": "What was Lyft's net loss in 2020?",
+   "b": "How much money did Lyft lose in 2020?"
+  },
+  {
+   "a": "How many Active Riders did Lyft have in Q4 2022?",
+   "b": "What was Lyft's Active Rider count in the fourth quarter of 2022?"
+  },
+  {
+   "a": "What types of tools do agents need?",
+   "b": "What kinds of tools should an agent be given?"
+  },
+  {
+   "a": "What is the manager pattern?",
+   "b": "How does the manager orchestration pattern work?"
+  },
+  {
+   "a": "How much did Lyft spend on research and development in 2021?",
+   "b": "What were Lyft's R&D expenses in 2021?"
+  },
+  {
+   "a": "What were Uber's Gross Bookings in 2021?",
+   "b": "How large were Uber's gross bookings for 2021?"
+  },
+  {
+   "a": "How much cash did Lyft have at the end of 2022?",
+   "b": "What was Lyft's cash and cash equivalents balance at year-end 2022?"
+  },
+  {
+   "a": "What does a relevance classifier do?",
+   "b": "What is the purpose of a relevance classifier guardrail?"
+  },
+  {
+   "a": "How many trips did Uber complete in 2021?",
+   "b": "What was the number of trips on Uber's platform in 2021?"
+  },
+  {
+   "a": "What multi-agent patterns are there?",
+   "b": "Which patterns can I use for systems with several agents?"
+  },
+  {
+   "a": "How much long-term debt did Lyft have at the end of 2022?",
+   "b": "What was Lyft's long-term debt on December 31, 2022?"
+  },
+  {
+   "a": "What did Uber pay to acquire Transplace?",
+   "b": "How much was the Transplace acquisition for Uber?"
+  },
+  {
+   "a": "How should I pick a model for my agent?",
+   "b": "What's the recommended way to choose an LLM for an agent?"
+  },
+  {
+   "a": "What was Lyft's revenue in 2022?",
+   "b": "lyft 2022 revenue"
+  }
+ ],
+ "near_misses": [
+  {
+   "a": "What was Lyft's revenue in 2022?",
+   "b": "What was Lyft's revenue in 2021?",
+   "differs_in": "year"
+  },
+  {
+   "a": "What was Lyft's revenue in 2021?",
+   "b": "What was Uber's revenue in 2021?",
+   "differs_in": "company"
+  },
+  {
+   "a": "What was Uber's net loss in 2021?",
+   "b": "What was Uber's net loss in 2020?",
+   "differs_in": "year"
+  },
+  {
+   "a": "How many Active Riders did Lyft have in Q4 2022?",
+   "b": "How many Active Riders did Lyft have in Q4 2021?",
+   "differs_in": "year"
+  },
+  {
+   "a": "How much did Uber pay for Drizly?",
+   "b": "How much did Uber pay for Transplace?",
+   "differs_in": "entity"
+  },
+  {
+   "a": "What was Lyft's net loss in 2022?",
+   "b": "What was Lyft's revenue in 2022?",
+   "differs_in": "metric"
+  },
+  {
+   "a": "How much did Lyft spend on research and development in 2021?",
+   "b": "How much did Lyft spend on sales and marketing in 2021?",
+   "differs_in": "metric"
+  },
+  {
+   "a": "How many employees did Uber have at the end of 2021?",
+   "b": "How many cities did Uber operate in at the end of 2021?",
+   "differs_in": "metric"
+  },
+  {
+   "a": "What are the core components of an agent?",
+   "b": "What are the types of guardrails for an agent?",
+   "differs_in": "topic"
+  },
+  {
+   "a": "What is the manager pattern?",
+   "b": "What is the decentralized pattern?",
+   "differs_in": "topic"
+  },
+  {
+   "a": "What were Uber's research and development expenses in 2021?",
+   "b": "What were Lyft's research and development expenses in 2021?",
+   "differs_in": "company"
+  },
+  {
+   "a": "How much cash did Lyft have at the end of 2022?",
+   "b": "How much cash did Lyft have at the end of 2021?",
+   "differs_in": "year"
+  },
+  {
+   "a": "What was Lyft's revenue in Q4 2022?",
+   "b": "What was Lyft's revenue in Q3 2022?",
+   "differs_in": "quarter"
+  },
+  {
+   "a": "When should an agent hand control to a human?",
+   "b": "When should I split one agent into several?",
+   "differs_in": "topic"
+  },
+  {
+   "a": "What was Uber's Gross Bookings growth in 2021?",
+   "b": "What was Uber's revenue growth in 2021?",
+   "differs_in": "metric"
+  },
+  {
+   "a": "How many trips did Uber complete in 2021?",
+   "b": "How many trips did Uber complete in 2020?",
+   "differs_in": "year"
+  },
+  {
+   "a": "What types of tools do agents need?",
+   "b": "What types of guardrails do agents need?",
+   "differs_in": "topic"
+  },
+  {
+   "a": "What was Lyft's net loss in 2020?",
+   "b": "What was Uber's net loss in 2020?",
+   "differs_in": "company"
+  },
+  {
+   "a": "How much long-term debt did Lyft have at the end of 2022?",
+   "b": "How much long-term debt did Lyft have at the end of 2021?",
+   "differs_in": "year"
+  },
+  {
+   "a": "What did Uber pay to acquire Transplace?",
+   "b": "What did Uber pay to acquire Postmates?",
+   "differs_in": "entity"
+  }
+ ]
+}

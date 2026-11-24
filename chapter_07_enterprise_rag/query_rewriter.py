@@ -1,83 +1,55 @@
-"""Query rewriting and decomposition (Chapter 7, §7.4).
-
-`rewrite_query` polishes a single user query — expands abbreviations, fills
-in vague references using recent conversation history, adds clearly-implied
-domain context.
-
-`decompose_query` breaks a compound question into 2-4 atomic sub-queries
-that can each be routed and retrieved independently.
-"""
+"""Query rewriting and sub-query decomposition (chapter 7.4)."""
 
 from __future__ import annotations
 
 import json
 import re
 
-from agentic_router import get_openai_client
+from llm import ROUTER_MODEL, chat
+
+REWRITE = """\
+Rewrite the user's latest question so it can be searched on its own.
+- Replace pronouns and vague references ("they", "that year", "the other one") with
+  the names and years they refer to in the conversation.
+- Expand abbreviations ("rev" -> "revenue", "Q4" -> "fourth quarter").
+- Do not add anything the user did not ask for.
+Return only the rewritten question.
+
+Conversation so far:
+{history}
+
+Latest question: {question}"""
 
 
-def rewrite_query(
-    user_query: str,
-    conversation_history: list[tuple[str, str]] | None = None,
-    *,
-    llm_model: str = "gpt-4o",
-) -> str:
-    history_context = ""
-    if conversation_history:
-        history_context = "\n".join(
-            f"Q: {q}\nA: {a[:200]}..." for q, a in conversation_history[-3:]
-        )
-
-    rewrite_prompt = f"""\
-You are a search query optimizer. Rewrite the user's query to make it more
-precise and retrieval-friendly.
-
-Rules:
-1. Expand abbreviations ("Q3" -> "third quarter", "rev" -> "revenue")
-2. Replace vague references with specific terms using conversation history
-3. Add relevant domain context (year, company name) when clearly implied
-4. Do NOT add constraints the user did not express
-5. Return ONLY the rewritten query, no explanation
-
-Conversation history:
-{history_context if history_context else "None"}
-
-Original query: {user_query}
-Rewritten query:
-"""
-    client = get_openai_client()
-    response = client.chat.completions.create(
-        model=llm_model,
-        messages=[{"role": "user", "content": rewrite_prompt}],
-        max_tokens=200,
-        temperature=0,
-    )
-    return response.choices[0].message.content.strip()
+def rewrite_query(question, history=None, model=ROUTER_MODEL, usage=None) -> str:
+    turns = "\n".join(f"User: {q}\nAssistant: {a[:300]}" for q, a in (history or [])[-3:]) or "(none)"
+    return chat(REWRITE.format(history=turns, question=question), model, usage).strip()
 
 
-def decompose_query(user_query: str, *, llm_model: str = "gpt-4o") -> list[str]:
-    decompose_prompt = f"""\
-Analyze the following query and determine if it contains multiple distinct
-information needs. If it does, break it into 2-4 focused atomic sub-queries.
-If it is already a single focused question, return it unchanged.
+DECOMPOSE = """\
+Split the question into the smallest set of self-contained sub-questions, one per fact
+that has to be looked up. Each sub-question must name its company, year, or document,
+so it can be searched on its own. Leave arithmetic out; it is done after the lookups.
+If the question asks for a single fact, return it unchanged as a one-item list.
+Return a JSON list of strings only.
 
-Rules:
-- Each sub-query must be independently answerable
-- Sub-queries should not overlap or repeat each other
-- Preserve specific entities (company names, time periods)
-- Return ONLY a JSON array of strings
+Question: {question}"""
 
-Query: {user_query}
-"""
-    client = get_openai_client()
-    response = client.chat.completions.create(
-        model=llm_model,
-        messages=[{"role": "user", "content": decompose_prompt}],
-        temperature=0,
-    )
+DECOMPOSE_NO_DOCS = """\
+Split the question into the smallest set of self-contained sub-questions, one per fact
+that has to be looked up. Each sub-question must name its company and year, so it can be
+searched on its own, but must not name a document, filing, or where to search.
+Leave arithmetic out; it is done after the lookups.
+If the question asks for a single fact, return it unchanged as a one-item list.
+Return a JSON list of strings only.
+
+Question: {question}"""
+
+
+def decompose_query(question, model=ROUTER_MODEL, usage=None, prompt=DECOMPOSE) -> list[str]:
+    text = chat(prompt.format(question=question), model, usage)
     try:
-        text = response.choices[0].message.content.strip()
-        match = re.search(r"\[.*\]", text, re.DOTALL)
-        return json.loads(match.group())
-    except (json.JSONDecodeError, AttributeError):
-        return [user_query]
+        parts = json.loads(re.search(r"\[.*\]", text, re.DOTALL).group())
+        return [p for p in parts if isinstance(p, str) and p.strip()] or [question]
+    except (AttributeError, json.JSONDecodeError):
+        return [question]

@@ -57,3 +57,7 @@ colab_original_notebooks/cache.json
 # Manuscript drafts and local notes
 Manuscript/
 *.md
+
+# ch7 generated data (test sets stay tracked)
+chapter_07_enterprise_rag/data/qdrant/
+chapter_07_enterprise_rag/data/cache/
