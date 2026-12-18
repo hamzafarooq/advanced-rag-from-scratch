@@ -1,0 +1,667 @@
+[
+ {
+  "question": "Do TF-IDF and BM25 fail to match a relevance-classifier for retrieving correct documents from dialogue contexts?",
+  "arxiv_id": "2102.04643",
+  "start": 12435,
+  "end": 12840,
+  "passage": "showed that classical information retrieval approaches like TF-IDF and BM25 are signi\ufb01cantly outperformed by their relevance classi\ufb01cation model. Simple bag-of-words models do not seem to be able to capture the relevant information of a dialog context necessary to retrieve the correct document. Recent approaches like Sentence-BERT (Reimers and Gurevych 2019) or Dense Passage Retrieval (Karpukhin et al."
+ },
+ {
+  "question": "Are selection and generation results computed from previous subtask outputs, whereas other tables report results conditioned on previous-task ground truth for comparability?",
+  "arxiv_id": "2102.04643",
+  "start": 22004,
+  "end": 22328,
+  "passage": "The results of the selection and generation are based on the results of the previous subtasks. In all other tables, these results are based on the ground truth of the previous task to increase comparability. The \ufb01rst two lines in the table for each evaluation dataset compare the results of the baseline method of Kim et al."
+ },
+ {
+  "question": "What reason is given for omitting retrieval metrics in the RAG-KKS experiment?",
+  "arxiv_id": "2108.13934",
+  "start": 19599,
+  "end": 19921,
+  "passage": "We refer to this as RAG-KKS, or RAG without the KILT Knowledge Source, as reported in Table 4. Since the passages returned are not aligned to the KILT provenance ground truth, we do not report retrieval metrics for this experiment. Motivated by the low retrieval performance reported for the RAG baseline by Petroni et al."
+ },
+ {
+  "question": "How does additional RAG fine-tuning affect the retrieval performance of the DPR question encoder?",
+  "arxiv_id": "2108.13934",
+  "start": 14751,
+  "end": 15052,
+  "passage": "As Figure 2 shows, the DPR question encoder is trained both by DPR and later by RAG. To examine the in\ufb02uence of this additional training from RAG on the retrieval performance, we compare retrieval metrics before and after RAG \ufb01ne-tuning. Table 1 shows the large gains from training with RAG after DPR."
+ },
+ {
+  "question": "How were the two human evaluations structured, and how were factuality and specificity defined for those assessments?",
+  "arxiv_id": "2005.11401",
+  "start": 16996,
+  "end": 17263,
+  "passage": "We also perform two human evaluations, one to assess generation factuality, and one for speci\ufb01city. We de\ufb01ne factuality as whether a statement can be corroborated by trusted external sources, and speci\ufb01city as high mutual dependence between the input and output [33]."
+ },
+ {
+  "question": "Which dataset pairs Wikipedia evidence retrieval with an entailment classification to determine if claims are supported, refuted, or unverifiable?",
+  "arxiv_id": "2005.11401",
+  "start": 17734,
+  "end": 18139,
+  "passage": "The task requires retrieving evidence from Wikipedia relating to the claim and then reasoning over this evidence to classify whether the claim is true, false, or unveri\ufb01able from Wikipedia alone. FEVER is a retrieval problem coupled with an challenging entailment reasoning task. It also provides an appropriate testbed for exploring the RAG models\u2019 ability to handle classi\ufb01cation rather than generation."
+ },
+ {
+  "question": "Does adding a retrieval module that uses an analogy-based similarity score to weight retrieved demonstrations help a pretrained generative model outperform extraction QA and template-based approaches?",
+  "arxiv_id": "2211.07067",
+  "start": 5070,
+  "end": 5473,
+  "passage": "Empirically, our method outperforms previous methods (extraction QA and template generation-based methods) substantially (Contribution 1). To enable our generative model based on large pretrained model to explicitly learn (\u201creason\u201d) from similar demonstrations as prompt, we add to our model a retrieval component. It uses similarity/analogy score to decide how much to rely on retrieved demonstrations."
+ },
+ {
+  "question": "How do various selection strategies for annotating a limited 5%\u201320% subset of examples impact the subset's distribution and model performance in few-shot training?",
+  "arxiv_id": "2211.07067",
+  "start": 15147,
+  "end": 15613,
+  "passage": "In the few-shot setting, we assume that we have a budget to obtain annotations for a limited number of examples\u2019 arguments (5%-20% of all examples) for training. We denote the set of few training examples as Sfew. We study (1) how different sampling strategies affect the Sfew\u2019s distributions and models\u2019 performance; (2) how to select the best set of examples (in zero or one round8) and have them annotated for training, to achieve better performance at test time."
+ },
+ {
+  "question": "How many GPUs were allocated to training versus re-encoding, and what was the memory capacity per GPU?",
+  "arxiv_id": "2210.02627",
+  "start": 27841,
+  "end": 28097,
+  "passage": "During training, we use six Tesla V100 GPUs with 32 GBs of memory. Four of them are used for training, and two are used for re-encoding. We train each RAG model variant 4.2 for ten epochs and select the \ufb01nal checkpoint with the highest validation accuracy."
+ },
+ {
+  "question": "Did Sachan et al. (2021) extend RAG with an end-to-end retriever training approach similar to REALM and show improved performance on Natural Questions?",
+  "arxiv_id": "2210.02627",
+  "start": 11658,
+  "end": 12118,
+  "passage": "It is also important to highlight that none of the prior work has explored the domain adaptation of retrieval augment models for question answering; instead, most focus on general question answering with Wikipedia-based knowledge bases. Similar to REALM\u2019s end2end architecture, recent work (Sachan et al., 2021) extended RAG and highlighted that the retriever training could improve the overall performance in questionanswering datasets like Natural Questions."
+ },
+ {
+  "question": "How does Hybrid GNN create a code property graph from an AST using Flow To and Reach relations and incorporate a retrieved similar program plus its summary into training?",
+  "arxiv_id": "2006.05405",
+  "start": 5701,
+  "end": 6378,
+  "passage": "To address these challenges, we propose a framework for automatic code summarization, namely Hybrid GNN (HGNN). Speci\ufb01cally, from the source code, we \ufb01rst construct a code property graph (CPG) based on the abstract syntax tree (AST) with different types of edges (i.e., Flow To, Reach). In order to combine the bene\ufb01ts of both retrieval-based and generation-based methods, we propose a retrieval-based augmentation mechanism to retrieve the source code that is most similar to the current program from the retrieval database (excluding the current program itself), and add the retrieved code as well as the corresponding summary as auxiliary information for training the model."
+ },
+ {
+  "question": "What train/validation/test split was used for the PCSD under the Rencos experimental setup?",
+  "arxiv_id": "2006.05405",
+  "start": 31207,
+  "end": 31572,
+  "passage": "We conducted additional experiments on a public dataset, i.e., the Python Code Summarization Dataset (PCSD), which was also used in Rencos (the most competitive baseline in our paper). We follow the setting of Rencos and split PCSD into the training set, validation set and testing set with fractions of 60%, 20% and 20%. We construct the static graph based on AST."
+ },
+ {
+  "question": "Which keyword search tool and scoring function were used to index the tables and obtain hard negative training examples?",
+  "arxiv_id": "2203.16714",
+  "start": 10656,
+  "end": 10980,
+  "passage": "We index the tables in C using a keywordbased search engine, Anserini1, to harvest the hard negative training samples using BM25. Later, TRAG exploits BERTBASE to encode questions along with the ground truth table and the hard negative tables. To train RAG, T-RAG employs the answer-level ground truth and use a Seq2Seq gen-"
+ },
+ {
+  "question": "How does the generator convert token-level likelihoods into a single weighted sequence score for each answer candidate?",
+  "arxiv_id": "2203.16714",
+  "start": 11337,
+  "end": 11747,
+  "passage": "More concretely, the generator predicts probability distributions for possible answer candidates as the next token. The probability distributions are later marginalized to produce a single weighted sequence probability for each answer candidate. Finally, a standard beam search decoder (Sutskever et al., 2014) is used to identify the most relevant candidates as the \ufb01nal answers to the questions at test time."
+ },
+ {
+  "question": "How many training, development, and test instances are in KILT's FEVER fact-checking dataset, and which label was removed?",
+  "arxiv_id": "2204.03985",
+  "start": 8215,
+  "end": 8495,
+  "passage": "The fact-checking dataset in KILT is FEVER (Fact Extraction and VERi\ufb01cation). It is a combination of the two FEVER versions (Thorne et al., 2018, 2019) omitting the NOTENOUGHINFO class. There are approximately 10k instances in the development and test sets, and 100k for training."
+ },
+ {
+  "question": "How many datasets and different task types are included in the KILT benchmark?",
+  "arxiv_id": "2204.03985",
+  "start": 5702,
+  "end": 6022,
+  "passage": "Finally, for dialog the goal of the system is to engage in chitchat, relying on topical and factual knowledge, on a wide array of (non-speci\ufb01ed) topics with a user. There is another task, entity linking, in KILT in which we did not participate. The KILT benchmark consists of eleven datasets spanning \ufb01ve distinct tasks."
+ },
+ {
+  "question": "Does FLARE outperform all baselines on each evaluated task and dataset?",
+  "arxiv_id": "2305.06983",
+  "start": 26062,
+  "end": 26335,
+  "passage": "The overall performance of FLARE and baseline across all tasks/datasets are reported in Figure 4. FLARE outperforms all baseline on all tasks/datasets, indicating that FLARE is a generic method that can effectively retrieve additional information throughout the generation."
+ },
+ {
+  "question": "Which testbed dataset focuses on ambiguous questions that have several possible interpretations and require comprehensive answers covering all of them?",
+  "arxiv_id": "2305.06983",
+  "start": 23739,
+  "end": 24175,
+  "passage": "Long-form QA Long-form QA aims to generate comprehensive answers to questions seeking complex information (Fan et al., 2019; Stelmakh et al., 2022). We use ASQA (Stelmakh et al., 2022) as our testbed where inputs are ambiguous questions with multiple interpretations, and outputs should cover all of them. For example, \u201cWhere do the Philadelphia Eagles play their home games?\u201d could be asking about the city, sports complex, or stadium."
+ },
+ {
+  "question": "What peak rejection percentages did LLMs exhibit under Negative Rejection for English and Chinese?",
+  "arxiv_id": "2309.01431",
+  "start": 32217,
+  "end": 32482,
+  "passage": "We can see that: Negative Rejection poses a challenge for RAG in LLMs. The highest rejection rates for LLMs in English and Chinese were only 45% and 43.33%, respectively. This suggests that LLMs can be easily misled by noisy documents, leading to incorrect answers."
+ },
+ {
+  "question": "How is counterfactual robustness data created using only a model's internal knowledge, with ChatGPT automatically generating that knowledge from previously generated questions?",
+  "arxiv_id": "2309.01431",
+  "start": 22511,
+  "end": 22787,
+  "passage": "Different from the first three abilities, the data of counterfactual robustness is constructed solely based on the internal knowledge of the model. Based on the aforementioned generated questions mentioned above, we adopt ChatGPT to automatically generate its known knowledge."
+ },
+ {
+  "question": "What method answers questions by fetching relevant text chunks from a corpus and supplying both those chunks and the original query to a language model?",
+  "arxiv_id": "2309.15217",
+  "start": 2295,
+  "end": 2604,
+  "passage": "The standard solution to these issues is to rely on Retrieval Augmented Generation (RAG) (Lee et al., 2019; Lewis et al., 2020; Guu et al., 2020). Answering a question then essentially involves retrieving relevant passages from a corpus and feeding these passages, along with the original question, to the LM."
+ },
+ {
+  "question": "What rating formats have been used when prompting ChatGPT to evaluate answers, and what limitation has been reported?",
+  "arxiv_id": "2309.15217",
+  "start": 7316,
+  "end": 7873,
+  "passage": "Another approach directly asks ChatGPT to evaluate a particular aspect of the given answer by providing a score between 0 and 100, or by providing a rating on a 5-star scale (Wang et al., 2023a). Remarkably, strong results can be obtained in this way, although it comes with the limitation of being sensitive to the design of the prompt. Rather than scoring individual answers, some authors have also focused on using an LLM to select the best answer among a number of candidates (Wang et al., 2023b), typically to compare the performance of different LLMs."
+ },
+ {
+  "question": "How does this system differ from conventional recommender systems that select from preexisting content?",
+  "arxiv_id": "2312.07796",
+  "start": 3310,
+  "end": 3584,
+  "passage": "This methodology diverges from traditional recommender systems [9], which filter through existing content. In contrast, our system focuses on generating the most relevant content, regardless of its preexistence, highlighting a shift from extractive to generative approaches."
+ },
+ {
+  "question": "Could employing automated agents with higher search throughput and advanced content-processing capabilities be a promising alternative for simulating searches?",
+  "arxiv_id": "2312.07796",
+  "start": 9319,
+  "end": 9632,
+  "passage": "For future work, there is potential to expand this research by exploring alternative search simulation methods. Specifically, utilising agents could be a promising avenue. These agents, with their broader bandwidth in search engine usage and content processing, offer capabilities surpassing those of human users."
+ },
+ {
+  "question": "What minimum numbers of stars and watchers, and which repository creation date cutoff, were required for repositories used in the data mining?",
+  "arxiv_id": "2312.08976",
+  "start": 29501,
+  "end": 29911,
+  "passage": "Each sample includes a method signature, the repository-wide context given as input, and the respective method body as target output. We considered the following criteria for data mining to make baseline evaluation feasible. Firstly, the repository should be created later than 01.01.2022 to avoid data leakage, and have at least 10 stars and 5 watchers to select good-quality code (Kalliamvakou et al., 2014)."
+ },
+ {
+  "question": "How does the method treat a context chunk that describes one entity, and what simplifying assumption is made about extracting entity names?",
+  "arxiv_id": "2312.08976",
+  "start": 6525,
+  "end": 6791,
+  "passage": "To define our method more precisely, we start with the notation. We denote one separate chunk of context as a document if it represents a description of a single named entity. For the sake of simplicity, we consider cases where extracting the entity name is trivial."
+ },
+ {
+  "question": "Which design and obstruction-related factors \u2014 such as impeller geometry, blade contour, surface finish, and grille or misaligned ducting \u2014 increase turbulence and fan noise?",
+  "arxiv_id": "2307.06985",
+  "start": 36519,
+  "end": 36834,
+  "passage": "When air moves past or through fan blades, disturbances such as vortices and flow separation can generate unwanted noise. Key contributors include impeller design, blade shape, and the surface roughness of components. Obstructions like grilles or poorly aligned ducts exacerbate turbulence, increasing noise levels."
+ },
+ {
+  "question": "Which design features\u2014zigzag flow channels, flow-guiding baffles, a radial layout with extended outer edges, and acoustic lining\u2014are used to reduce airflow noise in fans?",
+  "arxiv_id": "2307.06985",
+  "start": 38967,
+  "end": 39698,
+  "passage": "Provide a technical description of the causes and solutions of airflow noise issue in fan systems based on the following context. airflow path :: configured to attenuate :: noise airflow :: is guided by :: noise reduction plate unique radial arrangement :: serves to reduce :: airflow noise outer end :: extends to reduce :: airflow noise sound absorbing material :: for absorbing :: airflow noise\u2026 Response: Airflow noise in fan systems primarily emerges from turbulence, blade tip interactions, and airflow separations. Serpentine airflow paths and noise reduction plates play pivotal roles in diminishing especially high-frequency noises by structuring the airflow to pass through carefully designed routes that attenuate sound."
+ },
+ {
+  "question": "What precision is achieved by OWL reasoning when evaluated against the released ontology?",
+  "arxiv_id": "2312.10904",
+  "start": 24262,
+  "end": 24585,
+  "passage": "We use the OWLTools (41) tag-entailed-axioms command to do this. As all ontologies use OWL Reasoning as part of their release process, the precision of reasoning, when measured against the released ontology, is 1.0 by definition. However, recall and F1 (42) can be informative to determine breadth of coverage of reasoning."
+ },
+ {
+  "question": "What trio of ontology tasks was DRAGON-AI tested on?",
+  "arxiv_id": "2312.10904",
+  "start": 47037,
+  "end": 47489,
+  "passage": "We tested DRAGON-AI on three ontology editing tasks: prediction of relationships, term definitions, and logical definitions. Its performance was evaluated by 24 ontology editors and curators who worked independently of each other; each ontology was reviewed by at least 2 evaluators. Based on these evaluations, we found that AI-generated relationships had high precision but moderate recall, suggesting that they were generally correct but incomplete."
+ },
+ {
+  "question": "Does line 2 wrongly compute the house's starting worth by summing purchase cost and repair expenses, when repair costs should be excluded from that initial value?",
+  "arxiv_id": "2311.04177",
+  "start": 17264,
+  "end": 17589,
+  "passage": "A closer look at the incorrect answer reveals that the calculation of the house\u2019s initial value is flawed. In line 2, it incorrectly calculates the initial value of the house by adding the purchase price to the value of the repairs. This is a mistake because the cost of repairs should not be factored into the initial value."
+ },
+ {
+  "question": "Which model handled both selecting the right tool from the toolbox and resolving that tool\u2019s API parameters?",
+  "arxiv_id": "2312.05708",
+  "start": 8189,
+  "end": 8492,
+  "passage": "Following this, we employed GPT-4 to retrieve the appropriate tool from the generated toolbox in response to these queries. Finally, GPT-4 was used to resolve the tool\u2019s API with the correct parameters. This methodology provided a comprehensive and realistic dataset, essential for the evaluation of our"
+ },
+ {
+  "question": "Can giving large language models a task-specific collection of relevant tools help reduce problems from stale knowledge?",
+  "arxiv_id": "2312.05708",
+  "start": 2136,
+  "end": 2486,
+  "passage": "By providing LLMs with a relevant set of tools based on the given task (Schick et al., 2023; Lu et al., 2023), one can alleviate the issue of outdated information. The set of methods to augment LLM input with retrieved information, such as relevant tools, is referred to as Retrieval Augmented Generation (RAG) (Guu et al., 2020; Lewis et al., 2020)."
+ },
+ {
+  "question": "Which approach relies on the model's built-in abilities while needing little outside information or fine-tuning?",
+  "arxiv_id": "2312.10997",
+  "start": 19361,
+  "end": 19715,
+  "passage": "Each method has distinct characteristics as illustrated in Figure 4. We used a quadrant chart to illustrate the differences among three methods in two dimensions: external knowledge requirements and model adaption requirements. Prompt engineering leverages a model\u2019s inherent capabilities with minimum necessity for external knowledge and model adaption."
+ },
+ {
+  "question": "Which approach refines retrieval queries using a query-rewriting component plus LLM feedback to update the rewriter and improve task performance?",
+  "arxiv_id": "2312.10997",
+  "start": 17384,
+  "end": 17949,
+  "passage": "Innovations such as the Rewrite-Retrieve-Read [7]model leverage the LLM\u2019s capabilities to refine retrieval queries through a rewriting module and a LM-feedback mechanism to update rewriting model., improving task performance. Similarly, approaches like Generate-Read [13] replace traditional retrieval with LLM-generated content, while ReciteRead [22] emphasizes retrieval from model weights, enhancing the model\u2019s ability to handle knowledge-intensive tasks. Hybrid retrieval strategies integrate keyword, semantic, and vector searches to cater to diverse queries."
+ },
+ {
+  "question": "How does fine-tuning on domain-specific data affect a large language model\u2019s ability to reactivate relevant knowledge and extract answers from external information?",
+  "arxiv_id": "2405.13002",
+  "start": 10693,
+  "end": 11124,
+  "passage": "The weights of the large model contain a vast amount of knowledge learned during the training phase, and through domain knowledge fine-tuning, the model\u2019s knowledge relevant to the target domain will be reactivated. At the same time, the large language model possesses reasoning and summarization capabilities. Through domain knowledge fine-tuning, the model can learn to extract and answer questions related to external knowledge."
+ },
+ {
+  "question": "Which base language model and dataset were used to evaluate DuetRAG?",
+  "arxiv_id": "2405.13002",
+  "start": 13219,
+  "end": 13527,
+  "passage": "We conducted a series of experiments to validate the performance of DuetRAG. Our experiments were based on the LLAMA-7B model (Touvron et al., 2023) and the HotpotQA dataset (Yang et al., 2018). For the Ablation Study, we tested the performance of replacing modules in DuetRAG with GPT-3.5 and other methods."
+ },
+ {
+  "question": "What does the final textual graph representation Dg preserve, and what conversion does it enable with K-hop ego-graphs?",
+  "arxiv_id": "2405.16506",
+  "start": 17871,
+  "end": 18166,
+  "passage": "The final description of textual graph, denoted by Dg, retains both textual information and topological information with a hierarchical structure, enabling lossless conversion between the K-hop ego-graphs and text descriptions. An example of this interconversion is provided in the Appendix A.1."
+ },
+ {
+  "question": "How are hard prompts constructed from retrieved subgraphs, and how do soft prompts represent topology by using graph encoders with text stored on nodes and edges?",
+  "arxiv_id": "2405.16506",
+  "start": 5291,
+  "end": 5641,
+  "passage": "Retrieved textual subgraphs are transformed into hierarchical text descriptions by our proposed graph algorithms to form hard prompts, which encode the topological information in texts. Soft prompts are generated by encoding the graph\u2019s topological information directly via graph encoders, encoding text information as node/edge attributes in graphs."
+ },
+ {
+  "question": "Which framework uses adaptive retrieval, relevance checks, and multi-step answer validation to improve multimodal task accuracy and reduce hallucinations?",
+  "arxiv_id": "2410.11321",
+  "start": 5149,
+  "end": 5601,
+  "passage": "The SAM-RAG framework integrates dynamic retrieval, relevance verification, and multi-stage answer validation to optimize multimodal tasks, ensuring accurate and supported answers while minimizing hallucinations. The process involves modality alignment, document retrieval, and iterative verifications for relevance, usability, and support, enhancing both output quality and model robustness. In summary, the contributions of this paper are as follows:"
+ },
+ {
+  "question": "By how much does the EM score increase over MuRAG when isRel, isUse, and isSup verifications are applied together?",
+  "arxiv_id": "2410.11321",
+  "start": 24852,
+  "end": 25176,
+  "passage": "Specifically, although introducing isRel only brings minimal improvement, the subsequent introduction of isUse and isSup makes a greater impact. When all verifications are combined (labeled \"with all\"), the EM score rises to the maximum value, reflecting an improvement of more than 20% compared to the performance of MuRAG."
+ },
+ {
+  "question": "Why should a system detect when its knowledge base is insufficient and consult external resources instead of sticking to its limited corpus to avoid producing fabricated facts?",
+  "arxiv_id": "2401.15884",
+  "start": 21149,
+  "end": 21883,
+  "passage": "It would be more intelligent if a system itself could determine that its existing knowledge corpus could not solve the problem well and turn to additional external knowledge for help. On the contrary, even if a system knows that the existing knowledge cannot solve the problem, but still sticks to the limited knowledge corpus, it will only give a fabricated fact in the end, which is called hallucination.. Therefore, it is extremely important to seek complementary external knowledge if the retrieved results are all assumed irrelevant, and we consider a system that knows what it doesn\u2019t know and what it cannot answer to be more intelligent than one that clings to limited knowledge and is incapable of seeking external knowledge."
+ },
+ {
+  "question": "Which table shows PopQA evaluation accuracy for the retrieval evaluator and ChatGPT on document retrieval?",
+  "arxiv_id": "2401.15884",
+  "start": 32778,
+  "end": 33052,
+  "passage": "The assessment accuracy on the PopQA dataset of our retrieval evaluator and the commercial LLM ChatGPT on the document retrieval results was shown in Table 4. The prompts of ChatGPT, ChatGPT-CoT, and ChatGPT-few-shot used in our experiments can be referred to in Appendix A."
+ },
+ {
+  "question": "How many lunar eclipses occur each year, and how common are total lunar eclipses?",
+  "arxiv_id": "2407.03955",
+  "start": 14664,
+  "end": 15400,
+  "passage": "[...] Raymond Fielding also noted that Larsen was \"originally circulation manager and then general manager of Time, later publisher of Life, for many years president of Time Inc., and in the long history of the corporation the most in\ufb02uential and important \ufb01gure after Luce\" Content #2 Total eclipses are rare because the timing of the new moon within the eclipse season needs to be more exact for an alignment between the observer (on Earth) and the centers of the Sun and Moon. [...] because totality exists only along a narrow path on the Earth\u2019s surface traced by the Moon\u2019s full shadow or umbra. Content #3 At least two lunar eclipses and as many as \ufb01ve occur every year, although total lunar eclipses are signi\ufb01cantly less common."
+ },
+ {
+  "question": "What type of response is expected for the StrategyQA task?",
+  "arxiv_id": "2407.03955",
+  "start": 18194,
+  "end": 18471,
+  "passage": "We compare against the same generation-LLM using test queries and associated pieces of content, that is without the later being re\ufb01ned by the transformationLLM under the instruction that was optimized by the optimizer-LLM. For the StrategyQA task, a Boolean answer is expected."
+ },
+ {
+  "question": "How is the retriever trained\u2014by jointly optimizing the ETRAG framework using the target task's loss since its operations are differentiable to enable combined training for relation extractors?",
+  "arxiv_id": "2406.03790",
+  "start": 27622,
+  "end": 28051,
+  "passage": "C. TRAINING The training of the retriever proposed in this paper is simply a matter of optimizing the ETRAG model with the objective function of the target task. Since the retriever consists entirely of differentiable operations in ETRAG, the model with the retriever is end-to-end trainable. Our method innovatively transforms the retriever into an end-to-end trainable model, enhancing its applicability to relation extractors."
+ },
+ {
+  "question": "Which section outlines the experimental configurations \u2014 including datasets, baseline approaches, model configurations, and training hyperparameters \u2014 used to compare ETRAG with other relation extraction methods?",
+  "arxiv_id": "2406.03790",
+  "start": 28839,
+  "end": 29160,
+  "passage": "EVALUATION OF RELATION EXTRACTION PERFORMANCE This section evaluates the relation extraction performance and compares the ETRAG integrated model to existing relation extraction methods. Section IV-A presents the settings of subsequent experiments about datasets, baseline methods, model settings, and training parameters."
+ },
+ {
+  "question": "Do the clinical questions in MIRAGE require external knowledge because they are knowledge-intensive?",
+  "arxiv_id": "2402.13178",
+  "start": 9283,
+  "end": 9574,
+  "passage": "The medical questions used in MIRAGE are knowledgeintensive, which are difficult to answer without external knowledge. Moreover, due to the problem of hallucination, letting LLMs be reasoning engines instead of knowledge databases could be a better practice in medicine (Truhn et al., 2023)."
+ },
+ {
+  "question": "Which example task, cited by Wadden et al. 2020 and Liu et al. 2024, is suggested as another knowledge-focused application for MEDRAG?",
+  "arxiv_id": "2402.13178",
+  "start": 34911,
+  "end": 35266,
+  "passage": "Fourth, while QA is the most commonly used task for evaluating biomedical LLMs, there are also other knowledge-intensive tasks that might benefit from MEDRAG, such as claim verification (Wadden et al., 2020; Liu et al., 2024). Following most other studies, we use the format of multichoice questions for large-scale and automatic evaluation of medical QA."
+ },
+ {
+  "question": "Which decoding approach was introduced to improve faithfulness and preserve more generated information in retrieval-augmented language models (RALMs)?",
+  "arxiv_id": "2406.13692",
+  "start": 16902,
+  "end": 17208,
+  "passage": "However, the coarsegrained binary abstention decision wastes considerable faithful information generated by the model. To devise a more principled way to enhance the faithfulness of the output while increasing the information retained, we introduce FOD, a faithfulnessoriented decoding algorithm for RALMs."
+ },
+ {
+  "question": "How do the contexts differ between the famous-100 and famous-100-anti datasets?",
+  "arxiv_id": "2406.13692",
+  "start": 19417,
+  "end": 19980,
+  "passage": "To simulate situations where unfaithful generations are more likely to occur, we construct two new datasets named famous-100 (F-100) and famous-100-anti (F-100anti) where a model is asked to write a biography for 100 famous entities. The context for F-100 are retrievd from wikipedia, and for F-100-anti we create contexts from the evidence retrieved for another entity through entity substitution. By querying popular and salient parametric knowledge, F-100 and F-100-anti creates challenging scenarios for resisting to generate baseless/conflicting information."
+ },
+ {
+  "question": "In a setup with multiple retrieved documents, what extra capability must the model demonstrate beyond producing correct answers and bounding boxes?",
+  "arxiv_id": "2412.14457",
+  "start": 19808,
+  "end": 20343,
+  "passage": "The VLMs do not need to predict the relevant document identifier and can focus exclusively on answer generation and bounding box prediction. In a Multi-candidate setting, the model is evaluated on its ability to distinguish relevant documents from irrelevant ones, in addition to generating accurate answers and bounding boxes. This setup better reflects the RAG scenarios in which multiple candidate documents are retrieved, and the model must not only generate a correct response but also attribute it to the correct source document."
+ },
+ {
+  "question": "Does enhanced prompting boost the relevance of the model's answers while leaving retrieval performance (CR) unchanged?",
+  "arxiv_id": "2412.15404",
+  "start": 59679,
+  "end": 60259,
+  "passage": "The Enhanced Prompting Technique, while not affecting CR directly, improved Answer Relevance by guiding the LLM to better utilize the retrieved context when generating answers. Since the LLM combines the retrieved context with the query to produce the response, the prompt\u2019s structure plays a pivotal role in maximizing the utility of the language model. The relatively stable CR across configurations that employed enhanced prompting confirms that this technique\u2019s impact is not on retrieval but rather on improving how well the model aligns its responses with the given context."
+ },
+ {
+  "question": "What is the asymptotic complexity of LLM supervision as the number of incoming requests increases (in Big-O notation)?",
+  "arxiv_id": "2411.16133",
+  "start": 10592,
+  "end": 10900,
+  "passage": "In contrast, the complexity of LLM supervision [16] scales linearly with the number of input requests, represented as O(N). This indicates that while generating pseudo-queries may seem cumbersome, the overall efficiency of the Vector Candidates approach is superior in scenarios with multiple input requests."
+ },
+ {
+  "question": "Could a supervising billion-parameter LLM be used to decide if a query should trigger retrieval augmentation based on local database coverage, and what's the main drawback?",
+  "arxiv_id": "2411.16133",
+  "start": 8636,
+  "end": 9169,
+  "passage": "To address the issue of retrieving irrelevant data chunks for each input query, one solution is to ask a supervising large language model (LLM) to classify whether the query should prompt a retrieval-augmented generation (RAG) or a RAG-free response [16]. This involves determining whether the input query falls within the scope of the local database. However, a significant limitation of this approach is the high computational cost of using an LLM with billions of parameters for a relatively simple task like query classification."
+ },
+ {
+  "question": "Has the research conducted comprehensive assessments, including human subject trials, or established benchmark test datasets for the recommender systems?",
+  "arxiv_id": "2407.04925",
+  "start": 24360,
+  "end": 24782,
+  "passage": "Limitations As this study is ongoing, we have not yet conducted comprehensive evaluations of our recommender systems, including human evaluations or user studies. This is primarily due to the nascent stage of our research. Moreover, while many research projects on recommendation systems employ benchmarks to evaluate system adaptability, our study currently lacks such benchmarks because we do not possess a test dataset."
+ },
+ {
+  "question": "Which method did Wu et al. use that leverages large pre-trained web knowledge to mitigate the cold-start problem in course recommendation?",
+  "arxiv_id": "2407.04925",
+  "start": 6436,
+  "end": 6883,
+  "passage": "To address this challenge, a recent study by Wu et al. [35] leveraged large language models (LLMs), which utilize extensive pre-trained knowledge from web datasets, demonstrating potential in overcoming the cold start problem. Despite the advancements in LLMs, their integration into course recommendation systems remains largely unexplored, presenting an opportunity for future research to innovate and improve student course selection processes."
+ },
+ {
+  "question": "What EM and F1 percentages did DRAG-TARW achieve on MMLU compared with CRAG?",
+  "arxiv_id": "2505.00443",
+  "start": 29436,
+  "end": 30159,
+  "passage": "4.2 Performance Comparison The experimental results, presented in Table 1, provide a comparison of the proposed DRAG framework with TARW against several baselines: NoRAG (no retrieval), Centralized RAG (CRAG), DRAG with Random Walk (DRAG-RW), and DRAG with Flooding (DRAG-FL). A key finding is that DRAG-TARW achieves performance comparable to CRAG across all three datasets (MMLU, Medical Extended, and News) in terms of Exact Match (EM), F1 Score, Precision, and Recall, demonstrating that the distributed approach maintains accuracy without a centralized knowledge base. For instance, on the MMLU dataset, DRAG-TARW achieves an EM of 83.90% compared to CRAG\u2019s 85.73%, and an F1 score of 83.92% compared to CRAG\u2019s 85.75%."
+ },
+ {
+  "question": "Does DRAG paired with TARW achieve near-centralized RAG performance while substantially lowering communication costs versus flooding methods?",
+  "arxiv_id": "2505.00443",
+  "start": 42866,
+  "end": 43221,
+  "passage": "DRAG leverages a Topic-Aware Random Walk algorithm to efficiently discover relevant peers and retrieve knowledge within a P2P network. Extensive experiments across diverse datasets and LLMs demonstrated that DRAG with TARW achieves near-centralized RAG performance while significantly reducing communication overhead compared to flooding-based approaches."
+ },
+ {
+  "question": "How does Answer Precision measure the extent to which a model's response is entailed and factually grounded in reference material?",
+  "arxiv_id": "2504.08748",
+  "start": 185787,
+  "end": 186117,
+  "passage": "\u2013 Answer Precision: This metric measures the degree to which the knowledge in a modelgenerated answer is supported or entailed by the ground truth. It assesses the accuracy and relevance of retrieved information by evaluating the overlap between the model\u2019s output and the factual or contextual basis provided by the ground truth."
+ },
+ {
+  "question": "How does Contriever create positive and negative example pairs for training its dense retriever?",
+  "arxiv_id": "2504.08748",
+  "start": 72498,
+  "end": 72929,
+  "passage": "To enhance dense retrieval models, studies focus on improving the \u201c[CLS]\u201d token embedding. Condenser [92] aggregates global text information for masked token recovery, while co-Condenser [93] adds a query-agnostic contrastive loss to cluster related text segments while distancing unrelated ones. Contriever [139] generates positive pairs by sampling two spans from the same text and negatives using in-batch and cross-batch texts."
+ },
+ {
+  "question": "Which approach activates retrieval when the model's predicted token probability drops below a predefined cutoff?",
+  "arxiv_id": "2501.15915",
+  "start": 11516,
+  "end": 12031,
+  "passage": "GraphRAG has demonstrated enhanced performance, particularly in tasks that require structured, relational information. In the context of long-form generation, where the LLM\u2019s informational needs may change during the generation process, dynamic RAG techniques have been developed to actively decide when and what to retrieve during the generation process [3, 19, 25, 44, 45, 57]. For example, FLARE [19] triggers the retrieval module when the model\u2019s token prediction probability falls below a predefined threshold."
+ },
+ {
+  "question": "What method does Adaptive RAG use to modify the retrieval pipeline based on query difficulty?",
+  "arxiv_id": "2501.15915",
+  "start": 10640,
+  "end": 11239,
+  "passage": "Building upon the traditional RAG framework, several extensions have been proposed to improve its effectiveness and efficiency. One such extension, Adaptive RAG [17, 52], introduces adaptive retrieval strategies that actively adjust the retrieval pipeline based on the complexity of the query to improve the adaptability of RAG in different tasks. From another angle, to make in-context knowledge injection more effective in RAG scenarios, IR-CoT [49] designs prompt templates specifically tailored for RAG that demonstrate how to perform chain-of-thought (CoT) reasoning based on the given passage."
+ },
+ {
+  "question": "Does KG2RAG perform retrieval expansion by leveraging factual links between chunks that can cross document boundaries?",
+  "arxiv_id": "2502.06864",
+  "start": 32505,
+  "end": 32783,
+  "passage": "Different from existing studies, KG2RAG performs retrieval expansion based on factual associations among chunks that may be across multiple documents. Reranking (Ampazis, 2024; Glass et al., 2022) is a critical technique in information retrieval (Grems, 1962; Kuo et al., 2024)."
+ },
+ {
+  "question": "How does excluding KG-based context organization while retaining KG-guided expansion affect retrieval and answer performance in KG2RAG on HotpotQA distractor tasks?",
+  "arxiv_id": "2502.06864",
+  "start": 27062,
+  "end": 27683,
+  "passage": "Ablation Study We conduct an ablation study to demonstrate the contributions of different modules in KG2RAG, including KG-guided expansion and KG-based context organization. The experimental results on the HotpotQA and Shuffle-HotpotQA datasets in the distractor setting are shown in Tables 3 and 4, where we also report the average number of retrieved chunks. From these results, we can observe that using only KG-guided expansion without KG-based context organization (denoted by \u201cw/o organization\u201d in the table), KG2RAG achieves similar performance in terms of answer quality but significantly worse retrieval quality."
+ },
+ {
+  "question": "What retrieval approach uses large language models to iteratively fetch and reason across multiple documents?",
+  "arxiv_id": "2502.01113",
+  "start": 8262,
+  "end": 8522,
+  "passage": "Despite efficiency and generalizability, these methods struggle to capture complex document relationships. Subsequent studies have explored multi-step retrieval, where LLMs guide an iterative process to retrieve and reason over multiple documents [64, 24, 58]."
+ },
+ {
+  "question": "Was GFM-RAG evaluated for recall@5 on seven RAG datasets using a knowledge-graph index and the pretrained GFM retriever without dataset-specific fine-tuning?",
+  "arxiv_id": "2502.01113",
+  "start": 31296,
+  "end": 31683,
+  "passage": "To demonstrate the generalizability of GFM-RAG as a foundation model, we test the performance (R@5) of GFM-RAG on seven RAG datasets without any domain-specific fine-tuning. Specifically, we first build the KG-index from the documents in each dataset. Then, given the query, we use the pretrained GFM retriever to retrieve the top-K documents with the help of the corresponding KG-index."
+ },
+ {
+  "question": "What aggregation method is used on the CARE memory embeddings Emem?",
+  "arxiv_id": "2508.15253",
+  "start": 29396,
+  "end": 29659,
+  "passage": "Each point is labeled as positive or negative depending on whether the passage contains an answer to the question. To ensure a fair comparison, both methods take the same question-context pairs as input. We apply mean pooling over memory embeddings Emem for CARE."
+ },
+ {
+  "question": "Do adaptive retrieval approaches that omit queries judged unlikely to gain from external evidence show high Resilience but much lower Boost scores?",
+  "arxiv_id": "2508.15253",
+  "start": 26334,
+  "end": 26592,
+  "passage": "(ii) Adaptive Retrieval methods, which filter out questions unlikely to benefit from retrieval yield a high Resilience score. However, their Boost scores are substantially lower, likely due to overconfidence on the LLM\u2019s prior knowledge (Xiong et al., 2024)."
+ },
+ {
+  "question": "What happens to answer accuracy and reference accuracy when the initial noisy-text filtering step is omitted?",
+  "arxiv_id": "2501.11929",
+  "start": 24223,
+  "end": 24772,
+  "passage": "Since previous work has shown that LLMs can be improved using their own outputs (Zelikman et al., 2022; Li et al., 2023; Pang et al., 2023; Wang et al., 2022), we aim to refine this step in future work, but we have set our released ALoFTRAG code to not perform step 3 by default. A curious finding is that excluding step 1, filtering out noisy text, leads to lower answer accuracy but higher reference accuracy. This suggests that noisy training data may benefit in choosing the correct reference but be detrimental in generating the correct answer."
+ },
+ {
+  "question": "What improvement magnitude in citation reliability and answer correctness did the approach achieve compared to the base LLM?",
+  "arxiv_id": "2501.11929",
+  "start": 29527,
+  "end": 29800,
+  "passage": "Firstly, the results of our work only show a few percent increase in citation and answer accuracy in most cases compared to the base LLM. Although this is notable that there is an increase over such a broad range of datasets and languages, it limits the impact of our work."
+ },
+ {
+  "question": "Which approach conducts a broad evaluation across sixteen tasks derived from the BEIR benchmark?",
+  "arxiv_id": "2505.18906",
+  "start": 15871,
+  "end": 16162,
+  "passage": "In addition to these domain-specific efforts, several studies adopt general or multi-domain settings. FeB4RAG(Wang et al., 2024b) provides a comprehensive evaluation across 16 BEIR-derived tasks, while FRAG(Zhao, 2024) focuses on architectural generalization under cryptographic constraints."
+ },
+ {
+  "question": "What two-stage process uses a coarse pointwise scorer to select top-k multimodal candidates, then jointly refines listwise ranking and answer generation for more accurate responses?",
+  "arxiv_id": "2512.17194",
+  "start": 13322,
+  "end": 14040,
+  "passage": "Given a query question Qq and multiple candidate multi-modal documents Dq, our goal is to first establish a coarse-grained correlation evaluation function fc(Qq, di) between the query question Qq and a candidate multi-modal document di, and retrieve the top-k multi-modal documents Dk = {di}k i=1 related to the query question based on the point-wise ranking method Spw(Qq, Dq, fc). Subsequently, we seek to jointly optimize the fine-grained list-wise multi-modal document ranking method Slw(Qq, Dk) and the answer generation method G(Qq, Dk) to ensure that the generative model can give accurate answers based on optimal multi-modal reference documents. This can be formally expressed as: Slw(Qq, Spw(Qq, Dq, fc)) \u2192Dt"
+ },
+ {
+  "question": "How many training, validation, and test QA pairs are included in the 2022 multimodal multi-hop dataset?",
+  "arxiv_id": "2512.17194",
+  "start": 28095,
+  "end": 28381,
+  "passage": "2022) is a multimodal, multi-hop question-answering dataset designed to evaluate the capabilities of models in complex cross-modal reasoning and generation tasks. It contains 34.2k training question-answer pairs, 5k validation question-answer pairs, and 7.5k test question-answer pairs."
+ },
+ {
+  "question": "What does HiRetrieval currently use exclusively to rank relations for a query?",
+  "arxiv_id": "2503.10150",
+  "start": 34318,
+  "end": 34693,
+  "passage": "Currently, our HiRetrieval module relies solely on LLM-generated weights for relation ranking, which may affect query relevance. In the future, we will research for more effective ranking mechanisms to further improve the retrieval quality. Besides, we can also incorporate causality into HiRAG to enhance reasoning capabilities of LLMs (Liu et al., 2024; Chen et al., 2022)."
+ },
+ {
+  "question": "Is X conceptually added as a top-level layer but not actually included within the hierarchical knowledge graph?",
+  "arxiv_id": "2503.10150",
+  "start": 14253,
+  "end": 14588,
+  "passage": "For example, the meta summary \"technology\" could guide the LLM to generate summary entities such as \"big data\" and \"AI\". Note that conceptually X is added as the top layer in Figure 2, but X is actually not part of the hierarchical KG. After generating the summary entities and relations in the i-th layer, we update the KG as follows:"
+ },
+ {
+  "question": "Which chunking approach uses instruction-like heuristics to semantically segment documents without training, improving document splitting and retrieval for QA?",
+  "arxiv_id": "2509.21336",
+  "start": 11014,
+  "end": 11757,
+  "passage": "Fine-Grained VQA-RAG proposes a multi-modal knowledge unit (KU) combining images and textual descriptions to achieve zero-shot cross-modal retrieval and reasoning [24].VaLiK leverages vision-language models for image-text alignment and semantic verification, enabling unlabeled multimodal knowledge graph construction to enhance LLM reasoning [25]. CoRE Framework focuses on structured data processing (e.g., tables), generating experience trajectories via Monte Carlo Tree Search (MCTS) and combining contrastive prompt design to enhance model reasoning [26]. Additionally, PIC chunking method proposes pseudo-instruction-based semantic segmentation without training, significantly optimizing document splitting and improving retrieval and QA"
+ },
+ {
+  "question": "Which PDF parser examines text-block bounding boxes to infer content position and structure while preserving document layout and providing detailed metadata?",
+  "arxiv_id": "2509.21336",
+  "start": 14654,
+  "end": 15096,
+  "passage": "MinerU is a layout-based PDF parsing method that focuses on extracting precise text blocks, tables, and images. It analyzes the bounding box of each text block to determine the position and structure of content, preserving the layout, and providing detailed metadata for each element. In contrast, Docling is tailored for parsing high-level document structures, making it particularly suitable for forms and reports with well-defined layouts."
+ },
+ {
+  "question": "Which progressive training tasks were applied to improve filtering, evidence combination, and document-centered reasoning in RAG?",
+  "arxiv_id": "2507.05714",
+  "start": 14087,
+  "end": 14374,
+  "passage": "As detailed in Section 3.1, key RAG capabilities include filtering, combination, and document-related reasoning. To enhance these abilities, we designed training tasks in progressive stages: filtering, filtering with combination, and filtering with combination and RAGSpecific reasoning."
+ },
+ {
+  "question": "What two main types of entity-attribute information requests are exemplified by querying one entity for multiple attributes versus querying several entities for their individual attributes?",
+  "arxiv_id": "2507.05714",
+  "start": 10686,
+  "end": 11162,
+  "passage": "From the perspective of entities and attributes, this can be categorized into two primary types: one in which a single entity possesses multiple qualifying attribute values, and another where multiple entities each have their own attribute values. For example, \"What are the hobbies of Tom\" and \"What does Tom like and what does Anny hate\" In this context, the model\u2019s ability to synthesize information represents a significant advance in information retrieval and processing."
+ },
+ {
+  "question": "Which model was introduced as a reference among baselines evaluated without retrievals?",
+  "arxiv_id": "2604.18509",
+  "start": 17736,
+  "end": 17994,
+  "passage": "dataset used by Self-RAG but without the reflection tokens or retrieved passages. For training-free baselines, we used the models we included in the baselines without retrievals and we also introduce the latest model Qwen38B as reference (Yang et al., 2025)."
+ },
+ {
+  "question": "Which methods are used to improve retrieved context prior to generation, such as query reformulation, removing irrelevant passages, or producing concise summaries?",
+  "arxiv_id": "2604.18509",
+  "start": 5766,
+  "end": 6367,
+  "passage": "One intuitive line of work focuses on reranking retrieved documents (Glass et al., 2022), which has been widely adopted and extended in subsequent studies (Ram et al., 2023; Asai et al., 2023; Hwang et al., 2024; Xu et al., 2024a). Other approaches aim to refine the input context through query rewriting (Ma et al., 2023; Chan et al., 2024), context filtering (Wang et al., 2023b; Yang et al., 2023), or content compression and summarization (Xu et al., 2023; Hwang et al., 2024). These methods primarily operate by improving the relevance or compactness of the retrieved context prior to generation."
+ },
+ {
+  "question": "Can the MRAG system help clinicians make better patient-care decisions and does the RAG method increase LLM transparency by grounding answers in retrieved sources?",
+  "arxiv_id": "2601.16503",
+  "start": 25244,
+  "end": 25517,
+  "passage": "The MRAG system can assist healthcare professionals in making more informed decisions, potentially leading to better patient outcomes. \u2013 Transparency and Accountability: The RAG approach enhances the transparency of LLMs by grounding their responses in retrieved documents."
+ },
+ {
+  "question": "In this setup, did clustering-based semantic chunking fail to consistently improve results and instead add computational overhead, possibly due to model capacity and specialized benchmark documents?",
+  "arxiv_id": "2607.01852",
+  "start": 13501,
+  "end": 13780,
+  "passage": "This loss might be due to model capacity, the highly specialized nature of the benchmark documents. Across all configurations in this setup, cluster-based semantic chunking did not yield any consistent improvement with the implemented configuration and adds computing complexity."
+ },
+ {
+  "question": "What method uses a long-window model to embed an entire document, then splits it and averages segment embeddings to provide segments with richer surrounding context?",
+  "arxiv_id": "2607.01852",
+  "start": 3161,
+  "end": 3469,
+  "passage": "We also use smaller sentence encoder under hardware constraints, further limiting comparison. Late Chunking makes use of a long-context model to embed a full document, then applies chunking and mean pooling to produce chunk vectors with better surrounding context than pipelines embedding after chunking [3]."
+ },
+ {
+  "question": "Can an NLI-based verifier accept many more responses than the LLM's self-assessment, implying required facts are available but cross-hop linking is the main hurdle?",
+  "arxiv_id": "2604.19899",
+  "start": 28999,
+  "end": 29310,
+  "passage": "Although the LLM frequently judges the retrieved context as insufficient, the NLI critic validates a much larger portion of answers, indicating that the necessary evidence is often already present. The bottleneck therefore appears to lie in how evidence is connected across hops rather than in its availability."
+ },
+ {
+  "question": "What three broad categories do iterative multi-retrieval frameworks fall into?",
+  "arxiv_id": "2604.19899",
+  "start": 7187,
+  "end": 7761,
+  "passage": "Early RAG systems employed single-retrieval strategies [8, 10, 21, 51] to answer simple queries, such as factual questions, but these approaches fall short for multi-hop QA tasks that require several reasoning steps to produce high-quality answers. To overcome these challenges, research has shifted towards multi-retrieval frameworks [17, 18, 40, 47], in which the retrieval stage is invoked iteratively during reasoning or generation. Generally, these approaches can be broadly divided into passive retrieval, decompositional calls, and dynamic schemes controlled by LLMs."
+ },
+ {
+  "question": "What weights does the metric assign to full, partial, and no-support relations between an answer sentence and its cited passage?",
+  "arxiv_id": "2603.09891",
+  "start": 36398,
+  "end": 36787,
+  "passage": "For s(ai, dj), a weight of 1.0 to Full Support (FS), 0.5 to Partial Support (PS), and 0 to No Support (NS) is assigned for the answer sentence and cited passage. To explain the metric clearly, consider a RAG answer with 3 sentences = {a1, a2, a3}, and a corpus C with 2 passages: {p1, p2}. Suppose, passage p1 partially supports a1, passage p2 fully supports a2, and a3 has zero citations."
+ },
+ {
+  "question": "Which figures and issues exemplify sports' racial integration, including hockey's Willie O'Ree, Oklahoma football's Prentiss Gault, NFL pioneer Kenny Washington, early NBA integration, European soccer racism, and Jackie Robinson?",
+  "arxiv_id": "2603.09891",
+  "start": 24260,
+  "end": 24849,
+  "passage": "[...] Integration We will examine how sports embraced (or at least shoe-horned) integration, looking at Willie O\u2019Ree playing hockey for the Boston Bruins, Prentiss Gault, a football player at the University of Oklahoma, Kenny Washington, the first African-American to play in the NFL, the whole-scale, and early, integration by the NBA, soccer\u2019s struggle to this day with racism, particularly in Europe, and, perhaps most famously, Jackie Robinson\u2019s entrance into baseball. Big Business It is also impossible to talk about modern sports without considering the heavy influence of business."
+ },
+ {
+  "question": "In retrieval experiments on a mathematics textbook, which chunking granularity produced the top mean retrieval performance and which was the runner-up?",
+  "arxiv_id": "2607.24767",
+  "start": 9939,
+  "end": 10422,
+  "passage": "The results demonstrate that chunking strategy has a significant impact on retrieval performance, though this varies depending on the structure of the underlying text. For a mathematics textbook, paragraph-level chunking achieved the highest average retrieval score, followed closely by sentence-level chunking. This suggests that for structured, informationdense content, medium-sized chunks such as paragraphs provide the best balance between precision and contextual completeness."
+ },
+ {
+  "question": "How does document chunking size affect retrieval performance, the quality of generated outputs, and computational overhead?",
+  "arxiv_id": "2607.24767",
+  "start": 6347,
+  "end": 6731,
+  "passage": "(Hladena et al., 2025) [3] demonstrate that chunk size significantly impacts retrieval efficiency, generation quality, and computational cost. Additional studies analyse chunk size across datasets and embeddings (Bhat et al., 2025) [2] or leverage document structure in domain-specific contexts (Yepes et al., 2025) [5], though these works primarily emphasize retrieval effectiveness."
+ },
+ {
+  "question": "In the graph, what does a directed edge from node v_s,k to node v_t,\u2113 signify about the relationship between those token states?",
+  "arxiv_id": "2605.14192",
+  "start": 10913,
+  "end": 11214,
+  "passage": "Each node \ud835\udc63\ud835\udc61,\u2113\u2208\ud835\udc49corresponds to the representation of token position \ud835\udc61at transformer layer \u2113. A directed edge (\ud835\udc63\ud835\udc60,\ud835\udc58\u2192\ud835\udc63\ud835\udc61,\u2113) \u2208\ud835\udc38 indicates that the token state at position \ud835\udc60in layer \ud835\udc58contributes to the token state at position \ud835\udc61in layer \u2113. The edge weight \ud835\udc64measures the strength of this causal contribution."
+ },
+ {
+  "question": "What limitation arises from treating the language model as an opaque component and focusing only on system-level changes in retrieval-augmented systems?",
+  "arxiv_id": "2605.14192",
+  "start": 9098,
+  "end": 9409,
+  "passage": "Despite these advances, most approaches treat the language model as a black box and focus on system-level improvements, offering limited insight into how retrieved evidence is internally processed. Consequently, they cannot fully explain why errors persist even when relevant evidence is successfully retrieved."
+ },
+ {
+  "question": "Which technique alters the sequence and number of documents for reranker training using feedback from the generator?",
+  "arxiv_id": "2602.18734",
+  "start": 30056,
+  "end": 30462,
+  "passage": "DynamicRAG (Sun et al., 2025) optimizes the order and quantity of documents used to train the reranker through generator feedback. The third category is strategy-driven methods, also called agentic RAG, which introduces agentic behaviors to dynamically adjust retrieval and generation strategies. FLARE (Jiang et al., 2023) triggers lookahead retrieval when encountering uncertain tokens during generation."
+ },
+ {
+  "question": "Which input format does HtmlRAG employ to maintain semantic and structural cues in documents?",
+  "arxiv_id": "2602.18734",
+  "start": 29548,
+  "end": 29802,
+  "passage": "HtmlRAG (Tan et al., 2025) uses HTML instead of plain text to preserve semantic structural information. The second category is model-driven methods, which improve a model\u2019s ability to interpret, filter and utilize retrieved documents through fine-tuning."
+ }
+]

@@ -47,4 +47,4 @@ LLM_MODEL=      # default gpt-5
 LLM_API_KEY=    # falls back to OPENAI_API_KEY
 ```
 
-The same client becomes OpenRouter (chapter 6) or a local Ollama server (chapter 8) by changing `LLM_BASE_URL` — the client is the swap seam.
+The same client points at Anthropic (chapter 6) or a local Ollama server (chapter 8) by changing `LLM_BASE_URL` — the client is the swap seam.

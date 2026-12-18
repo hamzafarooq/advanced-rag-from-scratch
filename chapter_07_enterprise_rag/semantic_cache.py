@@ -11,21 +11,33 @@ import json
 import re
 from pathlib import Path
 
-import faiss
 import numpy as np
+import torch  # noqa: F401  load torch before faiss: the other order crashes encode on macOS
+import faiss
 
 TIME_WORDS = re.compile(
     r"\b(today|tonight|now|current(ly)?|latest|recent(ly)?|this (week|month|quarter|year)|"
     r"yesterday|tomorrow|stock price|share price|market cap|breaking|live)\b", re.IGNORECASE)
 
-ENTITY = re.compile(r"\b(uber|lyft|openai|20\d\d|q[1-4])\b", re.IGNORECASE)
-QUARTER = {"first": "q1", "second": "q2", "third": "q3", "fourth": "q4"}
+COMPANY = re.compile(r"\b(uber|lyft|openai)\b", re.IGNORECASE)
+YEAR = re.compile(r"(?<![\d$,.])((?:19|20)\d\d)(?![\d,.%])|(?:\bfy|\bfiscal(?: year)?\s*|\bq[1-4]\s*|\b[1-4]q|')(\d\d)\b",
+                  re.IGNORECASE)
+QUARTER = re.compile(r"\b(?:q([1-4])|([1-4])q\d\d|(first|second|third|fourth|1st|2nd|3rd|4th) quarter)\b",
+                     re.IGNORECASE)
+QUARTERLY = re.compile(r"\b(quarter(ly)?|three months|3 months|q[1-4]|[1-4]q\d\d)\b", re.IGNORECASE)
+ORDINAL = {"first": "1", "1st": "1", "second": "2", "2nd": "2", "third": "3", "3rd": "3", "fourth": "4", "4th": "4"}
 
 
 def entities(text):
-    text = re.sub(r"\b(first|second|third|fourth) quarter\b",
-                  lambda m: QUARTER[m.group(1).lower()], text, flags=re.IGNORECASE)
-    return {m.lower() for m in ENTITY.findall(text)}
+    """Companies, four-digit years, and quarters: a cached answer is valid only for the same ones."""
+    found = {m.lower() for m in COMPANY.findall(text)}
+    for full, short in YEAR.findall(text):
+        found.add(full or "20" + short)
+    for q in QUARTER.findall(text):
+        found.add("q" + (q[0] or q[1] or ORDINAL[q[2].lower()]))
+    if QUARTERLY.search(text):
+        found.add("quarterly")
+    return found
 
 
 class SemanticCache:

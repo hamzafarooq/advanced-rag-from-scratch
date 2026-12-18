@@ -1,101 +1,77 @@
-"""End-to-end RAG pipeline for hotel reviews (Chapter 6a).
+"""The Travelle answer engine: retrieve, rerank, augment, generate (chapter 6.1).
 
-Composes the FAISS search from Chapter 4 with an OpenRouter-hosted LLM
-to produce grounded, cited answers.
+Retrieval is chapter 6.2's Qdrant hybrid search, reranking is chapter 4's
+cross-encoder, and generation is chapter 5's grounded prompt sent through
+chapter 5's OpenAI-compatible client.
 """
 
 from __future__ import annotations
 
-import os
+import re
 import sys
+import time
 from pathlib import Path
 
-from openai import OpenAI
-from dotenv import load_dotenv
+import numpy as np
 
-# Reach into Chapter 4 for the search helpers
-_REPO_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(_REPO_ROOT / "chapter_04_semantic_search"))
-from search import get_embeddings, search_faiss_index  # noqa: E402
+_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(_ROOT / "chapter_05_decoders_in_action"))
+from llm_client import get_client, DEFAULT_MODEL  # noqa: E402
 
-load_dotenv(_REPO_ROOT / ".env")
+from qdrant_helpers import search_hybrid  # noqa: E402
 
+GROUNDED = """\
+You are the answer engine for a hotel-search site. Answer the user's
+question using ONLY the reviews provided below.
 
-def get_openrouter_client() -> OpenAI:
-    api_key = os.getenv("OPEN_ROUTER_API_KEY")
-    if not api_key:
-        raise RuntimeError(
-            "OPEN_ROUTER_API_KEY not set. Copy .env.example to .env at the repo root and add your key."
-        )
-    return OpenAI(base_url="https://openrouter.ai/api/v1", api_key=api_key)
+Rules:
+- Every claim about a hotel must be supported by a review below;
+  cite it by number, for example [2].
+- If the reviews do not contain the answer, say so instead of guessing.
+- Do not use any knowledge about these hotels beyond the reviews.
 
+User question: {question}
 
-def search_hotels_by_query(query, model, faiss_index, df, k: int = 25):
-    """Run a FAISS search and return results as a list of dicts the LLM can read."""
-    query_embedding = get_embeddings([query], model)
-    distances, indices = search_faiss_index(query_embedding, faiss_index, k=k)
-
-    return [
-        {
-            "rank": rank,
-            "hotel_name": df.iloc[idx]["hotel_name"],
-            "review_text": df.iloc[idx]["review_text"],
-            "cosine_similarity": float(dist),
-        }
-        for rank, (idx, dist) in enumerate(zip(indices[0], distances[0]), 1)
-    ]
-
-
-def generate_answer(
-    query: str,
-    model,
-    faiss_index,
-    df,
-    *,
-    k: int = 25,
-    llm_model: str = "qwen/qwen3-8b",
-    client: OpenAI | None = None,
-    stream: bool = True,
-):
-    """Retrieve, then prompt an LLM to synthesize a grounded markdown answer."""
-    client = client or get_openrouter_client()
-    sources = search_hotels_by_query(query, model, faiss_index, df, k=k)
-
-    prompt = f"""\
-Based on the following query from a user, generate a small grounded answer
-focused on the original query and the retrieved context. The answer should
-be in paragraphs. Remove special characters and \\n; keep the output clean.
-Cite sources inline as [1][2]. Start directly with the answer — no salutations.
-
-###########
-query:
-"{query}"
-
-########
-context:
-{sources}
-#####
-
-Return in Markdown format.
+Reviews:
+{evidence}
 """
 
-    if stream:
-        stream_resp = client.chat.completions.create(
-            model=llm_model,
-            messages=[{"role": "user", "content": prompt}],
-            stream=True,
-        )
-        output = ""
-        for chunk in stream_resp:
-            delta = chunk.choices[0].delta.content
-            if delta:
-                print(delta, end="", flush=True)
-                output += delta
-        print()
-        return output, sources
 
-    completion = client.chat.completions.create(
-        model=llm_model,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    return completion.choices[0].message.content, sources
+class Travelle:
+    def __init__(self, qdrant, bm25, encoder, reranker):
+        self.qdrant, self.bm25 = qdrant, bm25
+        self.encoder, self.reranker = encoder, reranker
+
+    def retrieve(self, question, k=6, depth=50, query_filter=None, rerank=True):
+        vector = self.encoder.encode(["search_query: " + question])[0]
+        hits = search_hybrid(self.qdrant, self.bm25, question, vector,
+                             k=depth, query_filter=query_filter)
+        if rerank and hits:
+            scores = self.reranker.predict(
+                [[question, h.payload["review_text"]] for h in hits])
+            hits = [hits[i] for i in np.argsort(-scores)]
+        return hits[:k]
+
+    def answer(self, question, model=DEFAULT_MODEL, client=None, **retrieve_args):
+        reviews = self.retrieve(question, **retrieve_args)
+        evidence = "\n\n".join(
+            f"[{n}] {r.payload['hotel_name']}: {r.payload['review_text']}"
+            for n, r in enumerate(reviews, 1))
+        client = client or get_client()
+        start = time.time()
+        response = client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content":
+                       GROUNDED.format(question=question, evidence=evidence)}],
+            max_completion_tokens=4000)
+        text = response.choices[0].message.content
+        cited = {int(n) for n in re.findall(r"\[(\d+)\]", text)}
+        return {
+            "answer": text,
+            "reviews": reviews,
+            "evidence": evidence,
+            "cited": sorted(cited),
+            "bad_citations": sorted(cited - set(range(1, len(reviews) + 1))),
+            "seconds": time.time() - start,
+            "usage": response.usage,
+        }

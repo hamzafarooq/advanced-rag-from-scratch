@@ -1,0 +1,352 @@
+[
+ {
+  "arxiv_id": "2102.04643",
+  "title": "Efficient Retrieval Augmented Generation from Unstructured Knowledge for Task-Oriented Dialog",
+  "year": 2021,
+  "first_author": "David Thulke",
+  "n_tokens": 8429
+ },
+ {
+  "arxiv_id": "2108.13934",
+  "title": "Robust Retrieval Augmented Generation for Zero-shot Slot Filling",
+  "year": 2021,
+  "first_author": "Michael Glass",
+  "n_tokens": 8720
+ },
+ {
+  "arxiv_id": "2005.11401",
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "year": 2020,
+  "first_author": "Patrick Lewis",
+  "n_tokens": 8998
+ },
+ {
+  "arxiv_id": "2211.07067",
+  "title": "Retrieval-Augmented Generative Question Answering for Event Argument Extraction",
+  "year": 2022,
+  "first_author": "Xinya Du",
+  "n_tokens": 8096
+ },
+ {
+  "arxiv_id": "2210.02627",
+  "title": "Improving the Domain Adaptation of Retrieval Augmented Generation (RAG) Models for Open Domain Question Answering",
+  "year": 2022,
+  "first_author": "Shamane Siriwardhana",
+  "n_tokens": 11695
+ },
+ {
+  "arxiv_id": "2006.05405",
+  "title": "Retrieval-Augmented Generation for Code Summarization via Hybrid GNN",
+  "year": 2020,
+  "first_author": "Shangqing Liu",
+  "n_tokens": 9375
+ },
+ {
+  "arxiv_id": "2203.16714",
+  "title": "End-to-End Table Question Answering via Retrieval-Augmented Generation",
+  "year": 2022,
+  "first_author": "Feifei Pan",
+  "n_tokens": 4266
+ },
+ {
+  "arxiv_id": "2204.03985",
+  "title": "KGI: An Integrated Framework for Knowledge Intensive Language Tasks",
+  "year": 2022,
+  "first_author": "Md Faisal Mahbub Chowdhury",
+  "n_tokens": 4857
+ },
+ {
+  "arxiv_id": "2305.06983",
+  "title": "Active Retrieval Augmented Generation",
+  "year": 2023,
+  "first_author": "Zhengbao Jiang",
+  "n_tokens": 8727
+ },
+ {
+  "arxiv_id": "2309.01431",
+  "title": "Benchmarking Large Language Models in Retrieval-Augmented Generation",
+  "year": 2023,
+  "first_author": "Jiawei Chen",
+  "n_tokens": 9287
+ },
+ {
+  "arxiv_id": "2309.15217",
+  "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+  "year": 2023,
+  "first_author": "Shahul Es",
+  "n_tokens": 4466
+ },
+ {
+  "arxiv_id": "2312.07796",
+  "title": "Harnessing Retrieval-Augmented Generation (RAG) for Uncovering Knowledge Gaps",
+  "year": 2023,
+  "first_author": "Joan Figuerola Hurtado",
+  "n_tokens": 1958
+ },
+ {
+  "arxiv_id": "2312.08976",
+  "title": "Dynamic Retrieval-Augmented Generation",
+  "year": 2023,
+  "first_author": "Anton Shapkin",
+  "n_tokens": 7534
+ },
+ {
+  "arxiv_id": "2307.06985",
+  "title": "Retrieval Augmented Generation using Engineering Design Knowledge",
+  "year": 2023,
+  "first_author": "L. Siddharth",
+  "n_tokens": 9415
+ },
+ {
+  "arxiv_id": "2312.10904",
+  "title": "Dynamic Retrieval Augmented Generation of Ontologies using Artificial Intelligence (DRAGON-AI)",
+  "year": 2023,
+  "first_author": "Sabrina Toro",
+  "n_tokens": 11061
+ },
+ {
+  "arxiv_id": "2311.04177",
+  "title": "Enhancing LLM Intelligence with ARM-RAG: Auxiliary Rationale Memory for Retrieval Augmented Generation",
+  "year": 2023,
+  "first_author": "Eric Melz",
+  "n_tokens": 6735
+ },
+ {
+  "arxiv_id": "2312.05708",
+  "title": "Context Tuning for Retrieval Augmented Generation",
+  "year": 2023,
+  "first_author": "Raviteja Anantha",
+  "n_tokens": 3413
+ },
+ {
+  "arxiv_id": "2312.10997",
+  "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+  "year": 2023,
+  "first_author": "Yunfan Gao",
+  "n_tokens": 15300
+ },
+ {
+  "arxiv_id": "2405.13002",
+  "title": "DuetRAG: Collaborative Retrieval-Augmented Generation",
+  "year": 2024,
+  "first_author": "Dian Jiao",
+  "n_tokens": 3949
+ },
+ {
+  "arxiv_id": "2405.16506",
+  "title": "GRAG: Graph Retrieval-Augmented Generation",
+  "year": 2024,
+  "first_author": "Yuntong Hu",
+  "n_tokens": 7711
+ },
+ {
+  "arxiv_id": "2410.11321",
+  "title": "Self-adaptive Multimodal Retrieval-Augmented Generation",
+  "year": 2024,
+  "first_author": "Wenjia Zhai",
+  "n_tokens": 6787
+ },
+ {
+  "arxiv_id": "2401.15884",
+  "title": "Corrective Retrieval Augmented Generation",
+  "year": 2024,
+  "first_author": "Shi-Qi Yan",
+  "n_tokens": 8501
+ },
+ {
+  "arxiv_id": "2407.03955",
+  "title": "Meta-prompting Optimized Retrieval-augmented Generation",
+  "year": 2024,
+  "first_author": "Jo\u00e3o Rodrigues",
+  "n_tokens": 6246
+ },
+ {
+  "arxiv_id": "2406.03790",
+  "title": "End-to-End Trainable Retrieval-Augmented Generation for Relation Extraction",
+  "year": 2024,
+  "first_author": "Kohei Makino",
+  "n_tokens": 11490
+ },
+ {
+  "arxiv_id": "2402.13178",
+  "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+  "year": 2024,
+  "first_author": "Guangzhi Xiong",
+  "n_tokens": 9704
+ },
+ {
+  "arxiv_id": "2406.13692",
+  "title": "Synchronous Faithfulness Monitoring for Trustworthy Retrieval-Augmented Generation",
+  "year": 2024,
+  "first_author": "Di Wu",
+  "n_tokens": 9744
+ },
+ {
+  "arxiv_id": "2412.14457",
+  "title": "VISA: Retrieval Augmented Generation with Visual Source Attribution",
+  "year": 2024,
+  "first_author": "Xueguang Ma",
+  "n_tokens": 8038
+ },
+ {
+  "arxiv_id": "2412.15404",
+  "title": "A Retrieval-Augmented Generation Framework for Academic Literature Navigation in Data Science",
+  "year": 2024,
+  "first_author": "Ahmet Yasin Aytar",
+  "n_tokens": 16144
+ },
+ {
+  "arxiv_id": "2411.16133",
+  "title": "Context Awareness Gate For Retrieval Augmented Generation",
+  "year": 2024,
+  "first_author": "Mohammad Hassan Heydari",
+  "n_tokens": 4637
+ },
+ {
+  "arxiv_id": "2407.04925",
+  "title": "RAMO: Retrieval-Augmented Generation for Enhancing MOOCs Recommendations",
+  "year": 2024,
+  "first_author": "Jiarui Rao",
+  "n_tokens": 5647
+ },
+ {
+  "arxiv_id": "2505.00443",
+  "title": "Distributed Retrieval-Augmented Generation",
+  "year": 2025,
+  "first_author": "Chenhao Xu",
+  "n_tokens": 9223
+ },
+ {
+  "arxiv_id": "2504.08748",
+  "title": "A Survey of Multimodal Retrieval-Augmented Generation",
+  "year": 2025,
+  "first_author": "Lang Mei",
+  "n_tokens": 49604
+ },
+ {
+  "arxiv_id": "2501.15915",
+  "title": "Parametric Retrieval Augmented Generation",
+  "year": 2025,
+  "first_author": "Weihang Su",
+  "n_tokens": 12411
+ },
+ {
+  "arxiv_id": "2502.06864",
+  "title": "Knowledge Graph-Guided Retrieval Augmented Generation",
+  "year": 2025,
+  "first_author": "Xiangrong Zhu",
+  "n_tokens": 8593
+ },
+ {
+  "arxiv_id": "2502.01113",
+  "title": "GFM-RAG: Graph Foundation Model for Retrieval Augmented Generation",
+  "year": 2025,
+  "first_author": "Linhao Luo",
+  "n_tokens": 9101
+ },
+ {
+  "arxiv_id": "2508.15253",
+  "title": "Conflict-Aware Soft Prompting for Retrieval-Augmented Generation",
+  "year": 2025,
+  "first_author": "Eunseong Choi",
+  "n_tokens": 7852
+ },
+ {
+  "arxiv_id": "2501.11929",
+  "title": "ALoFTRAG: Automatic Local Fine Tuning for Retrieval Augmented Generation",
+  "year": 2025,
+  "first_author": "Peter Devine",
+  "n_tokens": 7080
+ },
+ {
+  "arxiv_id": "2505.18906",
+  "title": "Federated Retrieval-Augmented Generation: A Systematic Mapping Study",
+  "year": 2025,
+  "first_author": "Abhijit Chakraborty",
+  "n_tokens": 7601
+ },
+ {
+  "arxiv_id": "2512.17194",
+  "title": "MMRAG-RFT: Two-stage Reinforcement Fine-tuning for Explainable Multi-modal Retrieval-augmented Generation",
+  "year": 2025,
+  "first_author": "Shengwei Zhao",
+  "n_tokens": 8782
+ },
+ {
+  "arxiv_id": "2503.10150",
+  "title": "Retrieval-Augmented Generation with Hierarchical Knowledge",
+  "year": 2025,
+  "first_author": "Haoyu Huang",
+  "n_tokens": 8535
+ },
+ {
+  "arxiv_id": "2509.21336",
+  "title": "HetaRAG: Hybrid Deep Retrieval-Augmented Generation across Heterogeneous Data Stores",
+  "year": 2025,
+  "first_author": "Guohang Yan",
+  "n_tokens": 7496
+ },
+ {
+  "arxiv_id": "2507.05714",
+  "title": "HIRAG: Hierarchical-Thought Instruction-Tuning Retrieval-Augmented Generation",
+  "year": 2025,
+  "first_author": "YiHan Jiao",
+  "n_tokens": 6273
+ },
+ {
+  "arxiv_id": "2604.18509",
+  "title": "MASS-RAG: Multi-Agent Synthesis Retrieval-Augmented Generation",
+  "year": 2026,
+  "first_author": "Xingchen Xiao",
+  "n_tokens": 7186
+ },
+ {
+  "arxiv_id": "2601.16503",
+  "title": "MRAG: Benchmarking Retrieval-Augmented Generation for Bio-medicine",
+  "year": 2026,
+  "first_author": "Liz Li",
+  "n_tokens": 7260
+ },
+ {
+  "arxiv_id": "2607.01852",
+  "title": "Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Texts",
+  "year": 2026,
+  "first_author": "Valentin J. J. Kreileder",
+  "n_tokens": 3453
+ },
+ {
+  "arxiv_id": "2604.19899",
+  "title": "A Reproducibility Study of Metacognitive Retrieval-Augmented Generation",
+  "year": 2026,
+  "first_author": "Gabriel Iturra-Bocaz",
+  "n_tokens": 11460
+ },
+ {
+  "arxiv_id": "2603.09891",
+  "title": "Overview of the TREC 2025 Retrieval Augmented Generation (RAG) Track",
+  "year": 2026,
+  "first_author": "Shivani Upadhyay",
+  "n_tokens": 20487
+ },
+ {
+  "arxiv_id": "2607.24767",
+  "title": "The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance",
+  "year": 2026,
+  "first_author": "German Garrido-Lestache Belinchon",
+  "n_tokens": 2625
+ },
+ {
+  "arxiv_id": "2605.14192",
+  "title": "Why Retrieval-Augmented Generation Fails: A Graph Perspective",
+  "year": 2026,
+  "first_author": "Kai Guo",
+  "n_tokens": 8918
+ },
+ {
+  "arxiv_id": "2602.18734",
+  "title": "Rethinking Retrieval-Augmented Generation as a Cooperative Decision-Making Problem",
+  "year": 2026,
+  "first_author": "Lichang Song",
+  "n_tokens": 7890
+ }
+]

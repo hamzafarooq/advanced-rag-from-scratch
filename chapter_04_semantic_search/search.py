@@ -7,8 +7,8 @@ imported into Chapter 6 too.
 from __future__ import annotations
 
 import numpy as np
-import faiss
 from sentence_transformers import SentenceTransformer
+import faiss  # after torch: importing faiss first crashes encode on macOS
 
 
 def load_embedding_model(

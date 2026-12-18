@@ -128,7 +128,8 @@ def react(question, tools, model=ANSWER_MODEL, usage=None, max_steps=MAX_STEPS, 
             used_tool = True
             observation = tools[a][0](b)[:12000]
             found = passages_in(observation)
-            if repeat_guard and found and found <= seen:
+            searched = a.startswith("search") and not observation.startswith("Error")
+            if repeat_guard and searched and found and found <= seen:
                 observation = REPEAT_NOTE + observation
             seen |= found
         trace.append({"step": step, "reply": reply, "observation": observation[:500]})

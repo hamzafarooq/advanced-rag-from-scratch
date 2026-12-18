@@ -58,6 +58,13 @@ colab_original_notebooks/cache.json
 Manuscript/
 *.md
 
+# ch6 generated data (test sets and the paper manifest stay tracked)
+chapter_06_rag/data/papers/
+chapter_06_rag/data/cache/
+chapter_06_rag/data/cache_pre_sepfix/
+chapter_06_rag/data/qdrant_*/
+chapter_06_rag/data/fetched.json
+
 # ch7 generated data (test sets stay tracked)
 chapter_07_enterprise_rag/data/qdrant/
 chapter_07_enterprise_rag/data/cache/

@@ -42,14 +42,18 @@ Question: {question}"""
 
 def route_query(question, model=ROUTER_MODEL, usage=None) -> dict:
     sources = "\n".join(f"- {name}: {desc}" for name, desc in ROUTES.items())
-    text = chat(ROUTER_PROMPT.format(sources=sources, question=question), model, usage)
+    text = chat(ROUTER_PROMPT.format(sources=sources, question=question), model, usage) or ""
+    start = text.find("{")
     try:
-        decision = json.loads(re.search(r"\{.*\}", text, re.DOTALL).group())
-        if decision.get("route") in ROUTES:
-            return decision
-    except (AttributeError, json.JSONDecodeError):
-        pass
-    return {"route": "WEB_SEARCH", "reason": f"unparseable router output: {text[:80]}"}
+        if start < 0:
+            raise json.JSONDecodeError("no JSON object", text, 0)
+        decision, _ = json.JSONDecoder().raw_decode(text[start:])
+    except json.JSONDecodeError:
+        return {"route": "WEB_SEARCH", "reason": f"unparseable router output: {text[:80]}"}
+    route = decision.get("route") if isinstance(decision, dict) else None
+    if isinstance(route, str) and route.strip().upper() in ROUTES:
+        return {"route": route.strip().upper(), "reason": decision.get("reason", "")}
+    return {"route": "WEB_SEARCH", "reason": f"invalid route {route!r}"}
 
 
 class EmbeddingRouter:

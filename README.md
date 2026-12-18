@@ -145,7 +145,7 @@ cd advanced-rag-from-scratch
 ### 2. Set Up Python Environment
 
 ```bash
-conda create -n advanced-rag python=3.11 -y
+conda create -n advanced-rag python=3.11 pip -y
 conda activate advanced-rag
 ```
 

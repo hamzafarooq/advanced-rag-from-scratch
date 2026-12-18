@@ -37,8 +37,12 @@ qdrant-client>=1.9
 # --- LLM clients ---
 openai>=1.30
 
-# --- Chapter 6b extras ---
-kagglehub>=0.2
+# --- Chapter 6 extras ---
+arxiv>=2.1          # downloads the research papers for section 6.4
+# RAGAS for section 6.5.4. Verified on ragas 0.4.3; langchain-community 0.4 removed a module
+# ragas 0.4.3 imports, so it is pinned below 0.4.
+ragas==0.4.3
+langchain-community<0.4
 plotly>=5.22
 matplotlib>=3.9
 rich>=13.7

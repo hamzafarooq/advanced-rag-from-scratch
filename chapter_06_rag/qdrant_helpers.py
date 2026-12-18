@@ -1,115 +1,80 @@
-"""Qdrant helpers for Chapter 6a (hotels) and 6b (research papers)."""
+"""Qdrant storage and search for the Travelle hotel reviews (chapter 6).
+
+One collection holds every review twice: a dense nomic vector for meaning and a
+sparse BM25 vector for exact words, plus the metadata a filter can use.
+"""
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-from uuid import uuid4
-
-import numpy as np
 from qdrant_client import QdrantClient, models
 
-_REPO_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(_REPO_ROOT / "chapter_04_semantic_search"))
-from search import get_embeddings  # noqa: E402
+COLLECTION = "paris_reviews"
 
 
-def make_in_memory_client() -> QdrantClient:
-    """A throwaway Qdrant client that lives in RAM. Wiped when the process ends."""
-    return QdrantClient(":memory:")
+def price_tier(price_range: str) -> int:
+    return price_range.split()[0].count("$")
 
 
-def reset_collection(
-    client: QdrantClient, name: str, *, vector_size: int, distance=models.Distance.COSINE
-) -> None:
-    """Idempotent: deletes the collection if it exists and creates a fresh one."""
+def build_hotel_collection(client, df, dense_vectors, bm25, name=COLLECTION):
     if client.collection_exists(name):
-        client.delete_collection(collection_name=name)
+        client.delete_collection(name)
     client.create_collection(
         collection_name=name,
-        vectors_config=models.VectorParams(size=vector_size, distance=distance),
+        vectors_config={"dense": models.VectorParams(
+            size=dense_vectors.shape[1], distance=models.Distance.COSINE)},
+        sparse_vectors_config={"bm25": models.SparseVectorParams()},
     )
-
-
-# ---------- Chapter 6a: hotel reviews ----------
-
-def upsert_hotel_reviews(
-    client: QdrantClient, collection_name: str, reviews_df, embeddings: np.ndarray
-) -> None:
-    points = [
-        models.PointStruct(
+    points = []
+    for i, row in df.iterrows():
+        idx, val = bm25.encode_document(row.review_text)
+        points.append(models.PointStruct(
             id=i,
-            vector=embeddings[i].tolist(),
-            payload={
-                "hotel_name": reviews_df.iloc[i]["hotel_name"],
-                "review_text": reviews_df.iloc[i]["review_text"],
-                "locality": reviews_df.iloc[i]["locality"],
-            },
-        )
-        for i in range(len(embeddings))
-    ]
-    client.upsert(collection_name=collection_name, wait=True, points=points)
+            vector={"dense": dense_vectors[i].tolist(),
+                    "bm25": models.SparseVector(indices=idx, values=val)},
+            payload={"hotel_name": row.hotel_name,
+                     "review_text": row.review_text,
+                     "rating": int(row.rate),
+                     "price_tier": price_tier(row.price_range)},
+        ))
+    client.upload_points(name, points, batch_size=256)
+    client.create_payload_index(name, "price_tier", models.PayloadSchemaType.INTEGER)
+    client.create_payload_index(name, "rating", models.PayloadSchemaType.INTEGER)
 
 
-def search_hotels(
-    query: str,
-    embed_model,
-    client: QdrantClient,
-    *,
-    collection_name: str = "hotel_reviews",
-    city: str | None = None,
-    k: int = 10,
-):
-    query_vec = get_embeddings([query], embed_model)[0]
+def make_filter(max_price_tier=None, min_rating=None):
+    conditions = []
+    if max_price_tier is not None:
+        conditions.append(models.FieldCondition(
+            key="price_tier", range=models.Range(lte=max_price_tier)))
+    if min_rating is not None:
+        conditions.append(models.FieldCondition(
+            key="rating", range=models.Range(gte=min_rating)))
+    return models.Filter(must=conditions) if conditions else None
 
-    query_filter = None
-    if city:
-        query_filter = models.Filter(
-            must=[models.FieldCondition(key="locality", match=models.MatchValue(value=city))]
-        )
 
+def search_dense(client, query_vector, k=10, query_filter=None, name=COLLECTION):
     return client.query_points(
-        collection_name=collection_name,
-        query=query_vec.tolist(),
-        query_filter=query_filter,
-        limit=k,
-    ).points
+        name, query=query_vector.tolist(), using="dense",
+        query_filter=query_filter, limit=k, with_payload=True).points
 
 
-# ---------- Chapter 6b: research papers ----------
-
-def upsert_text_chunks(
-    client: QdrantClient,
-    collection_name: str,
-    chunks: list[dict],
-    embeddings: list[np.ndarray],
-) -> None:
-    """Each chunk is a dict {'page_content': str, 'metadata': dict}."""
-    points = [
-        models.PointStruct(
-            id=str(uuid4()),
-            vector=np.asarray(embeddings[i]).tolist(),
-            payload={
-                "metadata": chunk["metadata"],
-                "content": chunk["page_content"],
-            },
-        )
-        for i, chunk in enumerate(chunks)
-    ]
-    client.upload_points(collection_name=collection_name, points=points)
-
-
-def query_papers(
-    query: str,
-    embed_fn,
-    client: QdrantClient,
-    *,
-    collection_name: str = "research_collection",
-    limit: int = 5,
-):
-    query_vec = embed_fn(query)
+def search_bm25(client, bm25, query, k=10, query_filter=None, name=COLLECTION):
+    idx, val = bm25.encode_query(query)
     return client.query_points(
-        collection_name=collection_name,
-        query=query_vec.tolist() if hasattr(query_vec, "tolist") else list(query_vec),
-        limit=limit,
-    ).points
+        name, query=models.SparseVector(indices=idx, values=val), using="bm25",
+        query_filter=query_filter, limit=k, with_payload=True).points
+
+
+def search_hybrid(client, bm25, query, query_vector, k=10, depth=50,
+                  query_filter=None, name=COLLECTION):
+    idx, val = bm25.encode_query(query)
+    return client.query_points(
+        name,
+        prefetch=[
+            models.Prefetch(query=query_vector.tolist(), using="dense",
+                            filter=query_filter, limit=depth),
+            models.Prefetch(query=models.SparseVector(indices=idx, values=val),
+                            using="bm25", filter=query_filter, limit=depth),
+        ],
+        query=models.RrfQuery(rrf=models.Rrf(k=60)),
+        limit=k, with_payload=True).points
