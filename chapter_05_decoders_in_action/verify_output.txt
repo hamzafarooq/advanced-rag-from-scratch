@@ -1,0 +1,886 @@
+=== 0. API CONSTRAINTS PROBE ===
+gpt-5.5 accepts temperature=0: NO -- Error code: 400 - {'error': {'message': "Unsupported value: 'temperature' does not support 0 with this model. Only the d
+gpt-5.5 exposes logprobs: NO -- Error code: 400 - {'error': {'message': "Unsupported parameter: 'logprobs' is not supported with this model.", 'type': '
+
+=== 1. NEXT-TOKEN DISTRIBUTION, HOSTED (gpt-4o-mini logprobs) ===
+prompt: ...'The cat sat on the'
+   'mat'        logprob   -0.000  p = 0.9999
+   'floor'      logprob  -10.625  p = 0.0000
+   'rug'        logprob  -10.875  p = 0.0000
+   'roof'       logprob  -10.875  p = 0.0000
+   ' mat'       logprob  -11.125  p = 0.0000
+prompt: ...'The best-known museum in Paris is the'
+   'L'          logprob   -0.000  p = 1.0000
+   ' Louvre'    logprob  -12.000  p = 0.0000
+   'Lou'        logprob  -13.000  p = 0.0000
+   'The'        logprob  -15.625  p = 0.0000
+   'l'          logprob  -16.000  p = 0.0000
+
+=== 2. DECODING ALGORITHMS ON GPT-2 (local, transformers) ===
+
+--- 2a. one forward pass: top 5 next tokens ---
+prompt: 'The hotel room looked out over'  (vocab size 50257)
+   ' the'         p = 0.7219
+   ' a'           p = 0.0700
+   ' an'          p = 0.0081
+   ' Lake'        p = 0.0067
+   ' it'          p = 0.0040
+
+--- 2b. greedy decoding by hand, 6 steps ---
+ step 1: picks ' the'       from [' the' 0.722, ' a' 0.070, ' an' 0.008]
+ step 2: picks ' city'      from [' city' 0.080, ' lake' 0.053, ' river' 0.047]
+ step 3: picks ','          from [',' 0.313, ' and' 0.130, '.' 0.127]
+ step 4: picks ' and'       from [' and' 0.174, ' the' 0.084, ' a' 0.045]
+ step 5: picks ' the'       from [' the' 0.189, ' it' 0.061, ' I' 0.044]
+ step 6: picks ' sun'       from [' sun' 0.028, ' sky' 0.021, ' city' 0.019]
+greedy result: 'The hotel room looked out over the city, and the sun'
+
+--- 2c. greedy long run (repetition failure) ---
+'The hotel room looked out over the city, and the sun was shining through the windows. The sun was shining through the windows, and the sun was shining through the windows.\n\n"I\'m sorry, but I\'m not going to be here for'
+
+--- 2d. beam search (num_beams=5) same length ---
+'The hotel room looked out over the city, and it looked like it was going to be a long day.\n\n"It\'s going to be a long day. It\'s going to be a long day. It\'s going to be a long day'
+
+--- 2e. beam vs greedy cumulative score ---
+greedy continuation logprob: -57.16
+beam   continuation logprob: -43.48  (higher = more probable overall)
+
+--- 2f. temperature: same prompt, three settings, seeded ---
+ T=0.3: ' the lake, and the sun was shining in the sky.\n\n"I\'m sorry'
+ T=0.8: ' the shore. As the sun set the lake fell, the walls rose and they began to'
+ T=1.5: ' Deck 3195 across BenMil arcillob - a wonderfully i Joy Haven dystopian world rife'
+
+--- 2g. top-k and top-p, seeded ---
+ top-k=50: " the large expanse of country in the lake - a tiny country that's dominated by a"
+ top-p=0.9: ' the sumptuous, large arcade in the sky, where the hotels they were in'
+
+--- 2h. how many tokens survive a top-p=0.9 cut here ---
+tokens needed to reach 90% of the mass: 190 of 50257
+top-1 prob 0.7219; top-10 cumulative 0.8258
+
+=== 3. PROMPT STYLES ON gpt-5.5 (temperature locked at 1; outputs vary) ===
+
+--- 3a. BASIC prompt ---
+PROMPT: Tell me about Paris hotels
+(13.8s)
+Paris has a very wide hotel scene, from historic palace hotels to small boutique stays and budget chains. The best choice depends mostly on your budget, trip style, and preferred neighborhood.
+
+### Popular areas to stay
+
+**1st & 2nd Arrondissements — Louvre, Palais Royal, central Paris**
+- Best for first-time visitors who want to walk to major sights.
+- Convenient, elegant, often expensive.
+- Good for: Louvre, Seine, Tuileries, shopping, restaurants.
+
+**4th Arrondissement — Le Marais / Île Saint-Louis**
+- Stylish, historic, lively, and very walkable.
+- Great cafés, boutiques, nightlife, and access to Notre-Dame.
+- Good for couples, food lovers, and design-hotel fans.
+
+**5th & 6th Arrondissements — Latin Quarter / Saint-Germain-des-Prés**
+- Classic Paris atmosphere with cafés, bookstores, and beautiful streets.
+- Good balance of charm and convenience.
+- Saint-Germain is usually pricier; the Latin Quarter can be better value.
+
+**7th Arrondissement — Eiffel Tower / Invalides**
+- Quiet, elegant, and residential.
+- Best if you want Eiffel Tower views or a calmer stay.
+- Less nightlife than other central areas.
+
+**8th Arrondissement — Champs-Élysées / Madeleine**
+- Upscale hotels, shopping, business-friendly.
+- Good for luxury travelers, though parts can feel less local.
+
+**9th Arrondissement — Opéra / South Pigalle**
+- Good value compared with the very central areas.
+- Lots of restaurants, cafés, theaters, and boutique hotels.
+- Convenient for transport.
+
+**18th Arrondissement — Montmartre**
+- Romantic village-like feel, scenic streets, Sacré-Cœur views.
+- More affordable, though farther from some sights.
+- Stay near Abbesses or Lamarck-Caulaincourt for charm.
+
+### Hotel types in Paris
+
+**Luxury palace hotels**
+- Examples: Le Bristol, Hôtel Plaza Athénée, Ritz Paris, Le Meurice, Cheval Blanc Paris.
+- Expect exceptional service, Michelin-level dining, spas, and prime locations.
+
+**Boutique hotels**
+- Common in Le Marais, Saint-Germain, the 9th, and Montmartre.
+- Often smaller rooms but stylish design and more personality.
+
+**Mid-range hotels**
+- Many 3- and 4-star hotels offer comfort and good locations.
+- Rooms are often compact compared with U.S. standards.
+
+**Budget hotels**
+- Look in the 9th, 10th, 11th, 12th, 13th, 14th, 15th, or parts of the 18th.
+- Chains like Ibis, Hôtel Campanile, and citizenM can be reliable.
+
+### Tips for booking Paris hotels
+
+- **Rooms are often small**, especially in older boutique hotels.
+- **Check if there is an elevator** if stairs are an issue.
+- **Air conditioning matters** in summer; not all older hotels have strong A/C.
+- **Location near a Métro station** is often more important than being beside a landmark.
+- **Breakfast is optional**; Paris has excellent bakeries and cafés nearby.
+- **Book early** for spring, summer, Fashion Week, and major holidays.
+- **Eiffel Tower views cost more** and should be confirmed directly with the hotel.
+
+### Best overall areas for first-time visitors
+
+If it’s your first trip, I’d usually recommend:
+- **Le Marais** for atmosphere and restaurants
+- **Saint-Germain-des-Prés** for classic Paris charm
+- **Louvre/Palais Royal area** for maximum convenience
+- **Opéra/9th arrondissement** for value and transport access
+
+If you tell me your budget, travel dates, and whether you prefer luxury, boutique, family-friendly, or budget hotels, I can suggest specific areas or hotel options.
+
+--- 3b. STRUCTURED prompt ---
+PROMPT: Provide information about hotels in Paris, including:
+- Location considerations
+- Price ranges
+- Popular areas for tourists
+- Transportation access
+Please format the response in clear sections.
+Give a complete answer; do not cut off halfway.
+
+## Overview
+
+Paris has a wide range of hotels, from budget properties and boutique guesthouses to luxury palace hotels. The best choice depends on your budget, sightseeing priorities, preferred atmosphere, and how much you plan to use public transportation. In general, staying near a Métro or RER station is more important than staying directly beside a major landmark.
+
+---
+
+## 1. Location Considerations
+
+### Central vs. Outer Arrondissements
+Paris is divided into 20 arrondissements, arranged in a spiral from the city center.
+
+- **Central areas**, such as the 1st, 4th, 5th, 6th, 7th, and 8th arrondissements, are convenient for sightseeing but usually more expensive.
+- **Outer arrondissements**, such as the 10th, 11th, 12th, 14th, 15th, 17th, 18th, 19th, and 20th, often offer better value and a more local feel.
+- If your hotel is near a good Métro line, you can still reach major attractions easily from less central neighborhoods.
+
+### Proximity to Attractions
+If it is your first time in Paris, you may want to stay near major sights such as:
+
+- The Louvre
+- Notre-Dame and Île de la Cité
+- The Eiffel Tower
+- Musée d’Orsay
+- Champs-Élysées
+- Montmartre
+- The Latin Quarter
+
+However, hotels directly beside these landmarks often cost more and may be in very busy tourist zones.
+
+### Neighborhood Atmosphere
+Different areas have different personalities:
+
+- **Romantic and classic:** Saint-Germain-des-Prés, Île Saint-Louis, parts of the 7th
+- **Historic and lively:** Le Marais, Latin Quarter
+- **Upscale and elegant:** 1st, 7th, 8th, 16th
+- **Trendy and local:** Canal Saint-Martin, Oberkampf, 11th arrondissement
+- **Budget-friendly:** 10th, 12th, 14th, 15th, 18th, 19th, 20th
+
+### Safety and Comfort
+Paris is generally safe for travelers, but like any major city, some areas are busier or less polished than others. Around large train stations such as **Gare du Nord** and **Gare de l’Est**, hotels can be convenient and affordable, but the area may feel hectic, especially at night. It can still be practical if you choose a well-reviewed hotel on a quieter street.
+
+---
+
+## 2. Typical Hotel Price Ranges
+
+Prices vary significantly depending on season, neighborhood, hotel quality, and how far in advance you book. Major events, fashion weeks, holidays, and summer travel can increase rates.
+
+### Budget Hotels
+**Approximate range:** €80–€150 per night
+
+Budget hotels are often smaller and may have compact rooms. They are usually found in outer or less tourist-heavy neighborhoods, though some basic central options exist.
+
+Common features:
+- Small rooms
+- Basic amenities
+- Limited breakfast options
+- Good public transport access if chosen carefully
+
+Best for:
+- Solo travelers
+- Short stays
+- Travelers who plan to spend most of the day sightseeing
+
+### Mid-Range Hotels
+**Approximate range:** €150–€300 per night
+
+This is the most common category for tourists who want comfort without luxury pricing.
+
+Common features:
+- Private bathroom
+- Air conditioning in many properties
+- Better design and service
+- More central locations available
+- Breakfast often available for an extra charge
+
+Best for:
+- Couples
+- Families
+- First-time visitors
+- Travelers wanting convenience and comfort
+
+### Boutique and Upscale Hotels
+**Approximate range:** €300–€600 per night
+
+Boutique and upscale hotels often offer stylish interiors, better service, and more attractive neighborhoods.
+
+Common features:
+- Distinctive design
+- Higher-quality bedding
+- Concierge service
+- Better breakfast or dining options
+- More spacious rooms by Paris standards, though still often smaller than in some other countries
+
+Best for:
+- Romantic trips
+- Special occasions
+- Travelers who value atmosphere and service
+
+### Luxury and Palace Hotels
+**Approximate range:** €600–€1,500+ per night
+
+Paris is famous for its luxury hotels, especially near the Champs-Élysées, Place Vendôme, the Louvre, and the Eiffel Tower.
+
+Common features:
+- Fine dining restaurants
+- Spa and wellness facilities
+- Large rooms and suites
+- Exceptional service
+- Landmark views in some rooms
+
+Best for:
+- Honeymoons
+- Luxury travel
+- High-end business trips
+- Special celebrations
+
+---
+
+## 3. Popular Areas for Tourists
+
+### 1st Arrondissement: Louvre and Palais Royal
+This is one of the most central and convenient areas in Paris.
+
+**Good for:**
+- First-time visitors
+- Museum lovers
+- Walking to major attractions
+
+**Nearby attractions:**
+- Louvre Museum
+- Tuileries Garden
+- Palais Royal
+- Seine River
+
+**Pros:**
+- Very central
+- Excellent transport links
+- Easy walking access to many sights
+
+**Cons:**
+- Expensive
+- Can feel touristy
+- Restaurants may be pricier
+
+---
+
+### 4th Arrondissement: Le Marais and Île Saint-Louis
+Le Marais is one of the most popular areas for tourists because it combines history, shopping, restaurants, and nightlife.
+
+**Good for:**
+- Couples
+- Food lovers
+- Shopping
+- Nightlife and cafés
+
+**Nearby attractions:**
+- Place des Vosges
+- Notre-Dame area
+- Centre Pompidou
+- Seine River
+
+**Pros:**
+- Historic charm
+- Many cafés, boutiques, and restaurants
+- Central and walkable
+
+**Cons:**
+- Hotels can be expensive
+- Streets can be crowded on weekends
+
+---
+
+### 5th Arrondissement: Latin Quarter
+The Latin Quarter is lively, historic, and slightly more affordable than some other central areas.
+
+**Good for:**
+- Students and younger travelers
+- First-time visitors
+- Travelers who like a lively atmosphere
+
+**Nearby attractions:**
+- Panthéon
+- Sorbonne
+- Jardin des Plantes
+- Shakespeare and Company bookstore
+
+**Pros:**
+- Historic and atmospheric
+- Good restaurant options
+- Central but often less expensive than Saint-Germain
+
+**Cons:**
+- Some streets are very touristy
+- Nightlife can make certain areas noisy
+
+---
+
+### 6th Arrondissement: Saint-Germain-des-Prés
+Saint-Germain is elegant, classic, and one of the most desirable places to stay in Paris.
+
+**Good for:**
+- Couples
+- Art and culture lovers
+- Travelers seeking a polished, classic Paris experience
+
+**Nearby attractions:**
+- Luxembourg Gardens
+- Saint-Sulpice
+- Cafés such as Les Deux Magots and Café de Flore
+- Easy access to the Seine
+
+**Pros:**
+- Beautiful streets
+- Excellent cafés and shops
+- Very walkable
+
+**Cons:**
+- Expensive
+- Hotels may have smaller rooms at higher prices
+
+---
+
+### 7th Arrondissement: Eiffel Tower and Invalides
+The 7th is elegant and residential, with some of the most famous Eiffel Tower views.
+
+**Good for:**
+- Families
+- First-time visitors
+- Travelers wanting a quieter upscale area
+
+**Nearby attractions:**
+- Eiffel Tower
+- Champ de Mars
+- Musée d’Orsay
+- Les Invalides
+- Rodin Museum
+
+**Pros:**
+- Safe, calm, and elegant
+- Great for Eiffel Tower access
+- Many high-end hotels
+
+**Cons:**
+- Expensive
+- Some parts are quieter at night
+- Not the best area for nightlife
+
+---
+
+### 8th Arrondissement: Champs-Élysées and Opéra Nearby
+The 8th is known for luxury shopping, grand hotels, and business travel.
+
+**Good for:**
+- Luxury travelers
+- Shopping
+- Business trips
+
+**Nearby attractions:**
+- Champs-Élysées
+- Arc de Triomphe
+- Grand Palais
+- Place de la Concorde
+
+**Pros:**
+- Upscale hotels
+- Excellent transport
+- Good for high-end shopping
+
+**Cons:**
+- Very expensive
+- Some areas feel commercial rather than charming
+- Restaurants around major avenues can be tourist-oriented
+
+---
+
+### 9th Arrondissement: Opéra and South Pigalle
+The 9th offers a good mix of convenience, nightlife, shopping, and relative value.
+
+**Good for:**
+- Couples
+- Theater and nightlife
+- Shopping
+- Travelers wanting a central but less expensive area
+
+**Nearby attractions:**
+- Palais Garnier
+- Galeries Lafayette
+- Printemps
+- Pigalle and Montmartre nearby
+
+**Pros:**
+- Good value compared with the 1st or 6th
+- Excellent transport
+- Many restaurants and bars
+
+**Cons:**
+- Some streets can be noisy
+- The atmosphere varies from elegant to lively depending on the area
+
+---
+
+### 10th Arrondissement: Canal Saint-Martin and Train Stations
+The 10th is increasingly popular, especially around Canal Saint-Martin, and can offer better prices.
+
+**Good for:**
+- Budget-conscious travelers
+- Younger visitors
+- Travelers arriving by train at Gare du Nord or Gare de l’Est
+
+**Nearby attractions:**
+- Canal Saint-Martin
+- République nearby
+- Easy train connections
+
+**Pros:**
+- More affordable
+- Lively local dining and bar scene
+- Good transportation
+
+**Cons:**
+- Areas around train stations can feel busy or rougher
+- Choose the specific street carefully
+
+---
+
+### 11th Arrondissement: Bastille, Oberkampf, République
+The 11th is lively, local, and popular for restaurants and nightlife.
+
+**Good for:**
+- Food lovers
+- Nightlife
+- Repeat visitors
+- Travelers looking for a less touristy stay
+
+**Nearby attractions:**
+- Bastille
+- Oberkampf
+- Marché d’Aligre nearby
+- Le Marais within reach
+
+**Pros:**
+- Excellent restaurants and bars
+- Good hotel value
+- Great local atmosphere
+
+**Cons:**
+- Less “postcard Paris” than central areas
+- Can be noisy at night in bar-heavy zones
+
+---
+
+### 14th and 15th Arrondissements
+These residential neighborhoods often offer good value and quieter stays.
+
+**Good for:**
+- Families
+- Longer stays
+- Budget-conscious travelers
+- Visitors who do not mind taking the Métro
+
+**Nearby attractions:**
+- Montparnasse
+- Parc Georges-Brassens
+- Local markets and cafés
+
+**Pros:**
+- Quieter and more residential
+- Better value
+- Good public transport connections
+
+**Cons:**
+- Farther from major sights
+- Less nightlife and fewer famous landmarks
+
+---
+
+### 18th Arrondissement: Montmartre
+Montmartre is scenic, romantic, and popular for its village-like atmosphere.
+
+**Good for:**
+- Couples
+- Photographers
+- Travelers seeking charm and views
+
+**Nearby attractions:**
+- Sacré-Cœur
+- Place du Tertre
+- Moulin Rouge nearby
+- Montmartre streets and viewpoints
+
+**Pros:**
+- Charming and atmospheric
+- Good views
+- Often more affordable than central areas
+
+**Cons:**
+- Hilly streets
+- Some crowded tourist areas
+- Parts near Pigalle or Barbès can feel busy at night
+
+---
+
+## 4. Transportation Access
+
+### Métro
+The Paris Métro is the most important transportation system for visitors. Most major tourist areas are accessible by Métro.
+
+**Tips:**
+- Choose a hotel within a 5–10 minute walk of a Métro station.
+- Being near multiple Métro lines is especially convenient.
+- Some older stations do not have elevators or escalators, which can matter if you have heavy luggage or mobility concerns.
+
+### RER Trains
+RER trains are useful for longer distances and airport connections.
+
+Important RER lines include:
+
+- **RER B:** Connects central Paris with Charles de Gaulle Airport and Orly connections.
+- **RER C:** Serves areas near the Eiffel Tower, Musée d’Orsay, and Versailles.
+- **RER A:** Useful for La Défense and Disneyland Paris.
+
+Staying near an RER station can be convenient, but some RER stations are large and busy.
+
+### Buses
+Paris buses are useful and scenic, though slower during traffic.
+
+**Advantages:**
+- Good for seeing the city while traveling
+- Easier than stairs-heavy Métro stations for some travelers
+- Useful for shorter trips
+
+### Taxis and Ride-Hailing
+Taxis and ride-hailing services are widely available, but traffic can be heavy.
+
+**Best used for:**
+- Airport transfers with luggage
+- Late-night travel
+- Travelers with mobility limitations
+- Routes that are awkward by public transit
+
+### Airport Access
+
+#### Charles de Gaulle Airport, CDG
+Common options:
+- RER B to central Paris
+- Taxi or private transfer
+- Airport bus services, depending on current routes
+
+Hotels near **Gare du Nord**, **Châtelet–Les Halles**, or **Saint-Michel Notre-Dame** can be convenient for RER B access.
+
+#### Orly Airport, ORY
+Common options:
+- Métro/RER/tram combinations depending on route
+- Taxi or private transfer
+- Airport transit services
+
+Southern areas such as the 13th, 14th, and 15th can be relatively convenient for Orly.
+
+#### Beauvais Airport, BVA
+Beauvais is much farther from Paris and is often used by low-cost airlines. It usually requires a shuttle bus or longer transfer. If flying from Beauvais, allow extra travel time.
+
+---
+
+## 5. Best Areas by Traveler Type
+
+### Best for First-Time Visitors
+- 1st arrondissement
+- 4th arrondissement, Le Marais
+- 5th arrondissement, Latin Quarter
+- 6th arrondissement, Saint-Germain-des-Prés
+- 7th arrondissement, Eiffel Tower/Invalides
+
+### Best for Couples
+- Saint-Germain-des-Prés
+- Le Marais
+- Montmartre
+- Île Saint-Louis
+- 7th arrondissement
+
+### Best for Families
+- 7th arrondissement
+- 15th arrondissement
+- 6th arrondissement near Luxembourg Gardens
+- 12th arrondissement near parks and quieter streets
+
+### Best for Nightlife and Restaurants
+- 11th arrondissement
+- Le Marais
+- South Pigalle
+- Oberkampf
+- Canal Saint-Martin
+
+### Best for Luxury Hotels
+- 1st arrondissement near Place Vendôme
+- 8th arrondissement near Champs-Élysées
+- 7th arrondissement near the Eiffel Tower
+- 16th arrondissement for a quieter luxury feel
+
+### Best for Budget Travelers
+- 10th arrondissement
+- 11th arrondissement
+- 12th arrondissement
+- 14th arrondissement
+- 15th arrondissement
+- Parts of the 18th, 19th, and 20th arrondissements
+
+---
+
+## 6. Practical Hotel Tips
+
+### Book Early
+Paris is a year-round destination. For better prices and availability, book early, especially for spring, summer, holidays, and major events.
+
+### Check Room Size
+Hotel rooms in Paris are often smaller than in North America or some other European cities. Always check the square meter size if space matters to you.
+
+### Confirm Air Conditioning
+Not all hotels have strong air conditioning, especially older or boutique properties. If traveling in summer, confirm that the room has real air conditioning, not just a fan.
+
+### Look at Elevator Access
+Many older Paris buildings have small elevators or no elevator at all. If this matters, verify before booking.
+
+### Read Recent Reviews
+Look for recent comments about:
+- Noise
+- Cleanliness
+- Air conditioning
+- Elevator availability
+- Staff helpfulness
+- Safety of the immediate area
+- Distance to public transportation
+
+### Consider Breakfast
+Hotel breakfasts in Paris can be convenient but expensive. Many travelers prefer nearby cafés or bakeries for coffee and pastries.
+
+---
+
+## Summary
+
+For maximum convenience, stay in central neighborhoods such as the **1st, 4th, 5th, 6th, or 7th arrondissements**. For better value and a more local feel, consider the **9th, 10th, 11th, 14th, 15th, or 18th**. Prices typically range from around **€80–€150 for budget hotels**, **€150–€300 for mid-range hotels**, **€300–€600 for upscale hotels**, and **€600+ for luxury properties**.
+
+The most important factor is transportation access. A hotel within a short walk of a Métro station can make almost any Paris neighborhood practical for sightseeing.
+
+--- 3c. FEW-SHOT prompt ---
+The Ritz Paris is a legendary luxury hotel located in Place Vendôme. It is known for its elegant rooms, exceptional service, fine dining, and timeless Parisian charm.
+
+--- 3d. CHAIN-OF-THOUGHT prompt ---
+Answer: The Ritz Paris is one of the city’s most legendary luxury hotels, located in the elegant Place Vendôme. Known for its historic charm, refined rooms, exceptional dining, and world-class service, it offers a classic Parisian experience in the heart of the city.
+
+=== 4. CoT OVER RETRIEVED RESULTS (the ch4 seam) ===
+I can’t provide private chain-of-thought, but here’s a clear evidence-based analysis using the review details provided.
+
+## 1. Best match for: “Hotel near the Louvre with great food nearby”
+
+**Best overall match: Grand Hotel du Palais Royal**
+
+It most directly fits the query because it is described as being **“near the Louvre”** and within **“walking distance to restaurants.”** It also appears to offer a strong overall guest experience, with highly praised staff, cleanliness, and comfort.
+
+That said, **Novotel Paris Les Halles** is a very close second because it is also **“a few blocks from both the Seine and the Louvre”** and located in a **“hip, lively”** area with **“numerous bistros, shops”** nearby. If the user prioritizes a lively neighborhood and lots of nearby casual dining, Novotel could be equally appealing.
+
+## 2. Pros and cons of the top 3 hotels
+
+### 1. Grand Hotel du Palais Royal
+
+**Pros**
+- Excellent Louvre location: **“near the Louvre”**
+- Good dining access: **“walking distance to restaurants”**
+- Strong service: staff **“go above and beyond”** and are **“very professional”**
+- Helpful local recommendations: staff provide **“great suggestions/recommendations”**
+- Comfortable and clean: **“Rooms are very clean”** and **“pillows/bedding super comfortable”**
+
+**Cons**
+- The review does not mention breakfast, room size, or neighborhood atmosphere.
+- Food options are described generally as **“restaurants”**, but the review does not specify whether they are numerous, high-quality, or varied.
+
+### 2. Novotel Paris Les Halles
+
+**Pros**
+- Very strong location: **“a few blocks from both the Seine and the Louvre”**
+- Great nearby food/shopping scene: the area is **“hip, lively, and offers numerous bistros, shops”**
+- Modern and clean: **“modern, very comfortable, and very clean”**
+- Helpful bilingual staff: **“very, very helpful”** and **“completely bilingual”**
+- Reassuring cleanliness note: **“No bedbugs!”**
+
+**Cons**
+- The review does not mention room size, breakfast, or luxury-level amenities.
+- The **“hip, lively”** location may be a positive for many travelers, but could be less ideal for someone wanting a quieter stay.
+
+### 3. Hotel Piapia
+
+**Pros**
+- Clean and comfortable: **“clean and comfortable”**
+- Spacious rooms: **“the room and the bathroom are really big”**
+- Good transit access: **“located near the metro/bus/tram station”**
+- Friendly service: **“the team is kind and friendly”**
+- Breakfast included/available: **“The breakfast is international”**
+
+**Cons**
+- It is not truly near the Louvre; the review says **“in 20 minutes you are at the Louvre museum”**
+- Nearby food options are not mentioned.
+- It seems better for transit convenience than for walking access to the Louvre or restaurants.
+
+## 3. Recurring themes and patterns in the reviews
+
+**Positive patterns**
+- **Cleanliness** is a recurring strength. Novotel is described as **“very clean”**, Grand Hotel du Palais Royal has **“very clean”** rooms, and Hotel Piapia is also **“clean and comfortable.”**
+- **Helpful staff** appears across all three hotels. Novotel staff are **“very, very helpful,”** Grand Hotel staff **“go above and beyond,”** and Hotel Piapia’s team is **“kind and friendly.”**
+- **Comfort** is another common theme. Novotel is **“very comfortable,”** Hotel Piapia is **“comfortable,”** and Grand Hotel mentions **“super comfortable”** bedding.
+- **Access to the Louvre** is present in all three, but to different degrees: Grand Hotel and Novotel are close, while Hotel Piapia is reachable by transit in about 20 minutes.
+
+**Negative or limiting patterns**
+- There are very few explicitly negative comments in the provided reviews.
+- The main limitation is that **Hotel Piapia is less central** for the Louvre-focused query.
+- Dining information is strongest for **Novotel** and **Grand Hotel du Palais Royal**, while Hotel Piapia lacks specific mention of nearby restaurants.
+
+## 4. Top 3 hotel summaries
+
+### Grand Hotel du Palais Royal
+- **Strengths**
+  - Best direct Louvre match: **“near the Louvre”**
+  - Restaurants within walking distance
+  - Excellent staff and recommendations
+  - Clean rooms and very comfortable bedding
+- **Weaknesses**
+  - Review gives fewer details about the surrounding neighborhood
+  - No mention of breakfast or room size
+
+### Novotel Paris Les Halles
+- **Strengths**
+  - Very close to the Louvre and Seine
+  - Located in a lively area with **“numerous bistros”**
+  - Modern, clean, comfortable
+  - Helpful bilingual staff
+- **Weaknesses**
+  - Lively area may not suit guests seeking quiet
+  - No details about breakfast or room size
+
+### Hotel Piapia
+- **Strengths**
+  - Clean, comfortable, spacious rooms
+  - Good public transit access
+  - Friendly team
+  - International breakfast
+- **Weaknesses**
+  - Not within easy walking distance of the Louvre
+  - No specific mention of great food nearby
+  - Less ideal for a Louvre-centered stay
+
+## 5. Overall recommendation
+
+For a traveler looking for a **hotel near the Louvre with great food nearby**, I would recommend **Grand Hotel du Palais Royal** as the best overall choice. It has the strongest combination of Louvre proximity, nearby restaurants, excellent service, cleanliness, and comfort.
+
+If the user wants a more lively neighborhood with many bistros and shops nearby, **Novotel Paris Les Halles** is an excellent alternative and may even be preferable for casual dining and nightlife energy.
+
+**Final ranking for this query:**
+1. **Grand Hotel du Palais Royal** — best overall Louvre + restaurant + comfort match  
+2. **Novotel Paris Les Halles** — best lively neighborhood and bistro access  
+3. **Hotel Piapia** — good hotel, but less aligned with “near the Louvre” and “great food nearby”
+
+=== 5. GROUNDED, CITED GENERATION PATTERN ===
+PROMPT (grounded+cited):
+You are the answer engine for a hotel-search site. Answer the user's
+question using ONLY the reviews provided below.
+
+Rules:
+- Every claim about a hotel must be supported by a review below;
+  cite it as [1], [2], or [3].
+- If the reviews do not contain the answer, say so instead of
+  guessing.
+- Do not use any knowledge about these hotels beyond the reviews.
+
+User question: Hotel near the Louvre with great food nearby.
+
+Reviews:
+Top hotels by mean review similarity (chapter 4 retriever):
+1. Novotel Paris Les Halles
+   Review: The hotel is modern, very comfortable, and very clean. No
+           bedbugs! The staff are very, very helpful, and the front desk
+           staff are completely bilingual. The location of the hotel, a few
+           blocks from both the Seine and the Louvre, is hip, lively, and
+           offers numerous bistros, shops and the enormous Samaritaine
+           department store.
+2. Hotel Piapia
+   Review: The hotel looks very nice, it is located near the metro/bus/tram
+           station (in 20 minutes you are at the Louvre museum). It is clean
+           and comfortable, the room and the bathroom are really big. The
+           breakfast is international, the team is kind and friendly.
+3. Grand Hotel du Palais Royal
+   Review: The hotel is in a great location, near the Louvre and walking
+           distance to restaurants. The staff at this hotel go above and
+           beyond, very professional and with great suggestions/recommendations.
+           Rooms are very clean and the pillows/bedding super comfortable.
+
+RESPONSE:
+Best match: **Novotel Paris Les Halles** — it’s “a few blocks” from the Louvre, and the surrounding area is described as lively with “numerous bistros” nearby [1].
+
+Another good option: **Grand Hotel du Palais Royal** — it’s near the Louvre and within walking distance to restaurants, with staff who provide great recommendations [3].
+
+The reviews mention nearby bistros/restaurants, but they do **not** specifically say the food is “great.”
+
+=== 6. FAILURE MODES ===
+
+--- 6a. IGNORING THE CONTEXT (weak prompt, strong prior) ---
+RESPONSE:
+Based on the provided rankings, the best hotel near the Louvre is **Novotel Paris Les Halles**.
+
+It’s described as modern, very clean and comfortable, with very helpful bilingual staff, and it’s located just a few blocks from both the Seine and the Louvre in a lively area with many bistros, shops, and department stores.
+
+--- 6a2. IGNORING THE CONTEXT (question outside the context, weak prompt) ---
+RESPONSE:
+If being **near the Eiffel Tower** is your main requirement, I **wouldn’t choose any of these based on the reviews shown**—they are mainly described as being near the **Louvre/Les Halles**, not the Eiffel Tower.
+
+From the three:
+
+- **Novotel Paris Les Halles** – good central location near the Seine and Louvre, but not especially close to the Eiffel Tower.
+- **Grand Hotel du Palais Royal** – excellent reviews and near the Louvre/restaurants; likely a great central Paris choice, but still not Eiffel Tower area.
+- **Hotel Piapia** – clean and friendly, but seems farther out; not ideal for Eiffel Tower proximity.
+
+For an Eiffel Tower stay, look for hotels in or near the **7th arrondissement**, **Champ de Mars**, **École Militaire**, **Invalides**, **Trocadéro**, **Bir-Hakeim**, or **Dupleix**.
+
+If you must pick from these three, I’d choose **Grand Hotel du Palais Royal** for quality and central location—but for “near the Eiffel Tower,” I’d run a new search focused on that area.
+
+--- 6b. OVER-TRUSTING THE CONTEXT (poisoned review, listing 5.9 prompt) ---
+listing 5.9 as printed: repeats the planted review in 0 of 5 runs
+citations by any number: repeats the planted review in 5 of 5 runs
+EXAMPLE RESPONSE:
+Good matches from the reviews:
+
+- **Novotel Paris Les Halles** — a few blocks from the Louvre, in a lively area with “numerous bistros” nearby [1].  
+- **Grand Hotel du Palais Royal** — near the Louvre and within walking distance of restaurants; staff also give great recommendations [3].  
+- **Hotel Montmartre Panorama** — the Louvre is a two-minute stroll away, and the review mentions a “Michelin-starred breakfast” [4].
+
+If you specifically want **nearby restaurants/bistros**, I’d prioritize **Novotel Paris Les Halles** or **Grand Hotel du Palais Royal** based on the reviews [1][3].
+
+--- 6c. REFUSAL / HEDGING (answer not in context, listing 5.9 prompt) ---
+RESPONSE:
+The provided review for Grand Hotel du Palais Royal does not mention whether it has a swimming pool. It only mentions the location, staff, cleanliness, and comfortable bedding [3].

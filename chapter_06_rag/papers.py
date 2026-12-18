@@ -146,7 +146,7 @@ Passages:
 
 
 def answer_from_papers(question, model, client, year_from=None, k=5,
-                       llm="gpt-5"):
+                       llm="gpt-5.5"):
     hits = search_papers(question, model, client, year_from=year_from, k=k)
     passages = "\n\n".join(
         f"[{i}] {h.payload['title']} ({h.payload['year']})\n{h.payload['text']}"

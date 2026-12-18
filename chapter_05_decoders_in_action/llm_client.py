@@ -3,7 +3,7 @@
 Everything that identifies the provider lives in the environment, not the code:
 
     LLM_BASE_URL   endpoint (default: OpenAI's https://api.openai.com/v1)
-    LLM_MODEL      model name (default: gpt-5)
+    LLM_MODEL      model name (default: gpt-5.5)
     LLM_API_KEY    API key (falls back to OPENAI_API_KEY)
 
 Because OpenRouter (chapter 6) and a local Ollama server (chapter 8) both speak
@@ -25,7 +25,7 @@ from dotenv import load_dotenv
 # Load .env from repo root (one level up from this chapter folder)
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
-DEFAULT_MODEL = os.getenv("LLM_MODEL", "gpt-5")
+DEFAULT_MODEL = os.getenv("LLM_MODEL", "gpt-5.5")
 
 
 def get_client() -> OpenAI:
@@ -50,7 +50,7 @@ def generate_text(
     client: OpenAI | None = None,
 ) -> str:
     # temperature=None uses the provider default; reasoning models such as
-    # gpt-5 reject any other value, so only pass it when explicitly set
+    # gpt-5.5 reject any other value, so only pass it when explicitly set
     client = client or get_client()
     kwargs = {}
     if temperature is not None:

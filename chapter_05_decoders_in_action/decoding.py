@@ -1,6 +1,6 @@
 """Decoding-algorithm demos on GPT-2, a small open model whose distribution
 we can inspect directly. Hosted APIs hide the probability distribution (and
-reasoning models such as gpt-5 refuse logprobs entirely), so the mechanics in
+reasoning models such as gpt-5.5 refuse logprobs entirely), so the mechanics in
 chapter 5 sections 5.1-5.2 run locally instead.
 
 GPT-2 is tiny (124M parameters) and runs on any laptop CPU. The algorithms are

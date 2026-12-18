@@ -11,7 +11,7 @@ Chapter 6's pipeline searches one collection with the question exactly as typed.
 
 | Section | Module | What it does |
 |---|---|---|
-| 7.2 | [agentic_router.py](agentic_router.py) | One-shot router (gpt-5-mini picks `OPENAI_DOCS`, `10K_FILINGS`, or `WEB_SEARCH`), the embedding-router baseline, filtered retrieval, and grounded answers with citations |
+| 7.2 | [agentic_router.py](agentic_router.py) | One-shot router (gpt-5.4-mini picks `OPENAI_DOCS`, `10K_FILINGS`, or `WEB_SEARCH`), the embedding-router baseline, filtered retrieval, and grounded answers with citations |
 | 7.3 | [semantic_cache.py](semantic_cache.py) | FAISS cache over question embeddings; a hit needs cosine similarity >= 0.90 and the same companies, years, and quarters; time-sensitive questions skip it |
 | 7.4 | [query_rewriter.py](query_rewriter.py) | Rewrites a follow-up into a standalone question from the last three turns; decomposes compound questions into sub-questions |
 | 7.5 | [enterprise_pipeline.py](enterprise_pipeline.py) | Cache check, rewrite, decompose, then route and retrieve every sub-question concurrently with `asyncio.gather` |

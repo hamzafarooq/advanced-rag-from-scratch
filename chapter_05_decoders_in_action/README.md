@@ -43,7 +43,7 @@ Optional overrides (all read by `llm_client.py`):
 
 ```
 LLM_BASE_URL=   # any OpenAI-compatible endpoint; unset = OpenAI
-LLM_MODEL=      # default gpt-5
+LLM_MODEL=      # default gpt-5.5
 LLM_API_KEY=    # falls back to OPENAI_API_KEY
 ```
 

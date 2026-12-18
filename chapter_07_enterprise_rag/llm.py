@@ -10,11 +10,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "chapter_05_decoders_in_action"))
 from llm_client import get_client  # noqa: E402
 
-ROUTER_MODEL = "gpt-5-mini"
-ANSWER_MODEL = "gpt-5"
+ROUTER_MODEL = "gpt-5.4-mini"
+ANSWER_MODEL = "gpt-5.5"
 
 # US$ per million tokens (input, output); check current prices before relying on them
-PRICES = {"gpt-5": (1.25, 10.00), "gpt-5-mini": (0.25, 2.00)}
+PRICES = {"gpt-5.5": (5.00, 30.00), "gpt-5.4-mini": (0.75, 4.50),
+          "gpt-5": (1.25, 10.00), "gpt-5-mini": (0.25, 2.00)}  # gpt-5 rates price the saved runs
 
 _client = None
 _lock = threading.Lock()
