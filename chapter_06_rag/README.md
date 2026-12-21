@@ -23,6 +23,7 @@ Companion code for **Chapter 6** of *Build an Advanced RAG Application (From Scr
 | [chunking.py](chunking.py) | Fixed-size, sentence, recursive, and semantic chunkers |
 | [papers.py](papers.py) | arXiv download, PDF extraction, the papers collection, `answer_from_papers` |
 | [evaluate.py](evaluate.py) | Recall@k, reciprocal rank, LLM-judge faithfulness and relevance |
+| [verify_ch6_papers.py](verify_ch6_papers.py) | Rebuilds `paper_eval.json` (if missing) and the section 6.3 numbers; `SKIP_TIMING=1` skips the 8,192-token timing |
 | `data/travelle_eval.json` | 30 Travelle questions with relevance labels |
 | `data/paper_eval.json` | 95 questions, each tied to a passage in one paper |
 

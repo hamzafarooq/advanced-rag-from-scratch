@@ -82,8 +82,16 @@ def build_corpus(tokenizer) -> list[dict]:
 
 def load_corpus() -> list[dict]:
     papers = json.loads(MANIFEST.read_text())
+    PAPERS_DIR.mkdir(parents=True, exist_ok=True)
     for p in papers:
-        p["text"] = (PAPERS_DIR / f"{p['arxiv_id']}.txt").read_text()
+        txt = PAPERS_DIR / f"{p['arxiv_id']}.txt"
+        if not txt.exists():
+            pdf = PAPERS_DIR / f"{p['arxiv_id']}.pdf"
+            if not pdf.exists():
+                url = f"https://arxiv.org/pdf/{p['arxiv_id']}"
+                pdf.write_bytes(requests.get(url, timeout=60).content)
+            txt.write_text(extract_text(pdf))
+        p["text"] = txt.read_text()
     return papers
 
 

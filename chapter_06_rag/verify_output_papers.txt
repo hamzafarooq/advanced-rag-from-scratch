@@ -1,0 +1,113 @@
+device: mps:0 | max_seq_length: 8192
+
+=== 1. CORPUS ===
+papers: 50  | years: 2020:2, 2021:2, 2022:4, 2023:10, 2024:12, 2025:12, 2026:8
+pre-2024: 18  | 2025+: 20
+tokens/paper (refs dropped): median 8262, mean 9055, min 1958, max 49604, total 452760
+papers > 8,192 tokens: 25 / 50
+share of corpus tokens inside the first 8,192 of each paper: 78.2%
+chars per token: 4.43
+longest: A Survey of Multimodal Retrieval-Augmented Generation (2025) 49604 tokens
+
+=== 2. EVAL SET ===
+questions kept: 95 | papers covered: 50
+gold passages sampled: 100 | dropped: 5
+question generation: 100 calls, 23483 in / 61760 out tokens
+  dropped: 'Can retrieval-augmented generation models produce correct answers even when none of the retrieved documents explicitly contain the answer?'
+  dropped: 'How does VISA attribute answers in vision-based retrieval-augmented generation—by localizing supportive regions such as passages, tables, or images within retrieved document screenshots?'
+  dropped: 'How many stages are in the proposed enhancement pipeline for retrieval-augmented generation to better handle domain-specific queries?'
+  dropped: 'How can a federated retrieval-augmented generation approach support hospital-specific clinical question answering while keeping sensitive patient data on-premises to comply with privacy regulations?'
+  dropped: 'Is model performance log-linearly tied to size, with larger LLMs gaining proportionally more from retrieval-augmented generation?'
+  Q: Do TF-IDF and BM25 fail to match a relevance-classifier for retrieving correct documents from dialogue contexts?
+     gold (2102.04643): showed that classical information retrieval approaches like TF-IDF and BM25 are signiﬁcantly outperformed by their relevance classiﬁcation model. Simple bag-of-...
+  Q: Are selection and generation results computed from previous subtask outputs, whereas other tables report results conditioned on previous-task ground truth for comparability?
+     gold (2102.04643): The results of the selection and generation are based on the results of the previous subtasks. In all other tables, these results are based on the ground truth ...
+  Q: What reason is given for omitting retrieval metrics in the RAG-KKS experiment?
+     gold (2108.13934): We refer to this as RAG-KKS, or RAG without the KILT Knowledge Source, as reported in Table 4. Since the passages returned are not aligned to the KILT provenanc...
+
+=== 3. STRATEGY x SIZE GRID ===
+fixed: token windows, overlap = size/8. sentence: whole sentences packed up to size, no overlap. recursive: chars = size x 4.43 chars/token, 12.5% char overlap (overlap included in the size). semantic: split where adjacent-sentence cosine < percentile, cap 512 tokens.
+eval: 95 questions; hit = chunk from the gold paper covering >= 50% of the gold passage's non-whitespace chars; exact cosine over all chunks of all 50 papers.
+config           chunks  mean tok  max tok  recall@5  MRR@10  paper@5  embed s
+fixed-128          4060       127      130      0.84   0.697     0.95        0
+fixed-256          2040       253      257      0.77   0.585     0.88        0
+fixed-512          1025       503      513      0.65   0.479     0.80        0
+fixed-1024          521       985     1025      0.56   0.415     0.75        0
+sentence-128       3962       114     1512      0.75   0.664     0.92        0
+sentence-256       1887       240     1512      0.63   0.476     0.83        0
+sentence-512        934       485     1512      0.60   0.414     0.80        0
+sentence-1024       480       943     1512      0.52   0.363     0.72        0
+recursive-128      7163        77      345      0.80   0.657     0.96        0
+recursive-256      3499       156      644      0.73   0.568     0.85        0
+recursive-512      1492       360     1125      0.64   0.458     0.79        0
+recursive-1024      641       822     1777      0.56   0.382     0.78        0
+semantic-p10       2368       191     1512      0.61   0.447     0.82        0
+semantic-p25       4959        91     1512      0.72   0.558     0.86        0
+paper@5 = any of the top-5 chunks comes from the gold paper (passage-agnostic). embed s = 0 means embeddings were loaded from cache.
+
+best by recall@5 (tie-break MRR): fixed-128
+note: with 95 questions, one question = 0.011 of recall; a 95% binomial interval at recall 0.7 is about +/-0.09.
+
+=== 4. DILUTION: ONE VECTOR PER PAPER vs CHUNKS ===
+time to embed one ~8,192-token document on this Mac (mps:0):  (3 runs, after warm-up)
+embedded all 50 whole papers (truncated at 8,192 tokens) in 0s (0s means cached)
+gold passages that sit beyond token 8,192 (invisible to the whole-paper vector): 8/95
+
+representation          cos(q, gold paper)  paper hit@1  paper hit@5
+one vector/paper                     0.501         0.15         0.31
+best chunk fixed-128                 0.791         0.86         0.96
+  questions where best fixed-128 chunk beats the whole-paper vector on cosine: 95/95; mean gap +0.290
+best chunk fixed-256                 0.771         0.77         0.89
+best chunk fixed-512                 0.745         0.66         0.84
+best chunk fixed-1024                0.718         0.61         0.78
+best chunk fixed-128                 0.791         0.86         0.96
+  questions where best fixed-128 chunk beats the whole-paper vector on cosine: 95/95; mean gap +0.290
+
+=== 5. QDRANT COLLECTION (recursive-256) WITH YEAR FILTER ===
+collection 'papers' at chapter_06_rag/data/qdrant_papers: 3499 points
+
+query: 'How can the faithfulness of RAG answers be evaluated without human annotations?'  year_from=None
+  0.799  2023  Ragas: Automated Evaluation of Retrieval Augmented Generation
+         'T often struggles with the task of selecting the sentences from the context that are crucial, especially for longer cont'
+  0.796  2023  Ragas: Automated Evaluation of Retrieval Augmented Generation
+         'q, the system first retrieves some context c(q) and then uses the retrieved context to generate an answer as(q). When bu'
+  0.772  2022  Improving the Domain Adaptation of Retrieval Augmented Generation (RAG
+         'ins compared to the original RAG implementation. In addition, we conducted several other experiments to validate our app'
+  0.764  2024  Self-adaptive Multimodal Retrieval-Augmented Generation
+         'its generated answer. Initially, M produces an incorrect response but recognizes the error and self-corrects, generating'
+  0.753  2024  A Retrieval-Augmented Generation Framework for Academic Literature Nav
+         ' the observed trade-offs in Faithfulness suggest a need for future work to optimize how retrieved content is utilized in'
+
+query: 'How can the faithfulness of RAG answers be evaluated without human annotations?'  year_from=2025
+  0.748  2025  ALoFTRAG: Automatic Local Fine Tuning for Retrieval Augmented Generati
+         '-label answers, and reference texts for each. Details of the datasets used in our evaluation can be found in table 1.\n\n4'
+  0.748  2025  ALoFTRAG: Automatic Local Fine Tuning for Retrieval Augmented Generati
+         'ich the model achieves a higher answer accuracy than reference accuracy. While we initially thought that this may be due'
+  0.744  2025  ALoFTRAG: Automatic Local Fine Tuning for Retrieval Augmented Generati
+         'ontext, generated questions, and generated answer triplets to train the LLM part of the RAG system improves LLM answer a'
+  0.743  2025  ALoFTRAG: Automatic Local Fine Tuning for Retrieval Augmented Generati
+         '\ntext. Therefore, even in an environment with an extremely accurate IR model in which the correct text is always selecte'
+  0.736  2025  ALoFTRAG: Automatic Local Fine Tuning for Retrieval Augmented Generati
+         ' solution for improving RAG accuracy, making it particularly applicable to sensitive domains such as healthcare and fina'
+
+=== 6. FULL RAG ANSWER (gpt-5) ===
+question: How does chunk size affect retrieval quality in retrieval-augmented generation?
+  [1] 0.886 2026 The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance (chunk 0)
+  [2] 0.854 2026 The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance (chunk 5)
+  [3] 0.831 2026 The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance (chunk 17)
+  [4] 0.828 2026 The Effect of Text Chunk Size on Retrieval-Augmented Generation Performance (chunk 2)
+  [5] 0.810 2026 Evaluating Chunking Strategies for Retrieval-Augmented Generation on Academic Te (chunk 1)
+
+answer:
+Chunk size affects retrieval quality by changing the tradeoff between precision and context:
+
+- **Smaller chunks** can improve retrieval precision because each chunk has a narrower focus, making it easier to retrieve text closely matched to a user prompt [4]. The passages also state that “smaller chunk sizes often improve retrieval precision” [3].
+- However, **smaller chunks contain less information**, which can limit the model’s ability to generate coherent responses after retrieval [4].
+- **Larger chunks** provide broader information and may improve correctness, but they can also include irrelevant context, add noise, and negatively affect retrieval quality [4], [3].
+- Larger chunks can reduce storage overhead because fewer embeddings are needed, while smaller chunks create more stored embeddings and increase storage and indexing time [3].
+- The optimal chunk size is not universal; it is “highly dependent on the structure and writing style of the source material” [3].
+- The number of retrieved chunks also matters, because larger chunks contain more information and therefore the number returned to the model affects performance [4].
+
+In short, smaller chunks tend to support more precise retrieval, while larger chunks provide more context but risk introducing irrelevant information and noise; the best choice depends on the document and retrieval setup [3], [4].
+
+cited: ['3', '4']
