@@ -1,0 +1,1 @@
+{"answer": "It ensures agent responses stay within the intended scope by flagging off-topic queries [1].", "seconds": 13.228062868118286, "calls": 3, "input_tokens": 1165, "output_tokens": 803, "cost": 0.00454, "lookups": [{"sub_question": "What does a relevance classifier do, according to OpenAI's agents guide?", "route": "OPENAI_DOCS"}]}

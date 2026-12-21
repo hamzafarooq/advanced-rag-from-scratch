@@ -1,0 +1,1 @@
+{"answer": "$1,752,857,000 (i.e., $1,752,857 in thousands) [2]", "seconds": 12.22610592842102, "calls": 3, "input_tokens": 1921, "output_tokens": 813, "cost": 0.00709, "lookups": [{"sub_question": "What was Lyft's net loss in 2020?", "route": "10K_FILINGS"}]}

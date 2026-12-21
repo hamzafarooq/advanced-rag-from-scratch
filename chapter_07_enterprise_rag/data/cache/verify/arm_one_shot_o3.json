@@ -1,0 +1,1 @@
+{"answer": "- Manager pattern (agents as tools): a central manager agent coordinates specialized agents via tool calls [1].\n- Decentralized pattern (agents handing off to agents): peer agents hand off tasks to one another based on specialization [1].", "seconds": 7.3837292194366455, "calls": 2, "input_tokens": 1245, "output_tokens": 490, "cost": 0.00487, "route": "OPENAI_DOCS"}

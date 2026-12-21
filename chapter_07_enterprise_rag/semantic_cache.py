@@ -19,17 +19,22 @@ TIME_WORDS = re.compile(
     r"\b(today|tonight|now|current(ly)?|latest|recent(ly)?|this (week|month|quarter|year)|"
     r"yesterday|tomorrow|stock price|share price|market cap|breaking|live)\b", re.IGNORECASE)
 
-COMPANY = re.compile(r"\b(uber|lyft|openai)\b", re.IGNORECASE)
-YEAR = re.compile(r"(?<![\d$,.])((?:19|20)\d\d)(?![\d,.%])|(?:\bfy|\bfiscal(?: year)?\s*|\bq[1-4]\s*|\b[1-4]q|')(\d\d)\b",
-                  re.IGNORECASE)
-QUARTER = re.compile(r"\b(?:q([1-4])|([1-4])q\d\d|(first|second|third|fourth|1st|2nd|3rd|4th) quarter)\b",
-                     re.IGNORECASE)
-QUARTERLY = re.compile(r"\b(quarter(ly)?|three months|3 months|q[1-4]|[1-4]q\d\d)\b", re.IGNORECASE)
-ORDINAL = {"first": "1", "1st": "1", "second": "2", "2nd": "2", "third": "3", "3rd": "3", "fourth": "4", "4th": "4"}
+COMPANY = re.compile(r"\b(uber|lyft|openai)\b", re.I)
+YEAR = re.compile(
+    r"(?<![\d$,.])((?:19|20)\d\d)(?![\d,.%])"
+    r"|(?:\bfy|\bfiscal(?: year)?\s*|\bq[1-4]\s*|\b[1-4]q|')(\d\d)\b",
+    re.I)
+QUARTER = re.compile(
+    r"\b(?:q([1-4])|([1-4])q\d\d"
+    r"|(first|second|third|fourth|1st|2nd|3rd|4th) quarter)\b", re.I)
+QUARTERLY = re.compile(
+    r"\b(quarter(ly)?|three months|3 months|q[1-4]|[1-4]q\d\d)\b", re.I)
+ORDINAL = {"first": "1", "1st": "1", "second": "2", "2nd": "2",
+           "third": "3", "3rd": "3", "fourth": "4", "4th": "4"}
 
 
 def entities(text):
-    """Companies, four-digit years, and quarters: a cached answer is valid only for the same ones."""
+    """Companies, years, and quarters: a cached answer is valid only for the same ones."""
     found = {m.lower() for m in COMPANY.findall(text)}
     for full, short in YEAR.findall(text):
         found.add(full or "20" + short)
@@ -69,9 +74,11 @@ class SemanticCache:
         i, score = self.nearest(question)
         if i is None or score < self.threshold:
             return None
-        if self.entity_guard and entities(question) != entities(self.questions[i]):
+        asked, stored = entities(question), entities(self.questions[i])
+        if self.entity_guard and asked != stored:
             return None
-        return {"question": self.questions[i], "answer": self.answers[i], "score": score}
+        return {"question": self.questions[i],
+                "answer": self.answers[i], "score": score}
 
     def store(self, question, answer, save=True):
         self.index.add(self.embed(question))

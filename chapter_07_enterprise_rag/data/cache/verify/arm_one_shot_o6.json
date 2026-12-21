@@ -1,0 +1,1 @@
+{"answer": "It ensures agent responses stay within the intended scope by flagging off-topic queries [1].", "seconds": 8.73458218574524, "calls": 2, "input_tokens": 1057, "output_tokens": 473, "cost": 0.00386, "route": "OPENAI_DOCS"}

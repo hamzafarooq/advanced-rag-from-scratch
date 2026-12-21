@@ -1,0 +1,1 @@
+{"answer": "- Model: the LLM powering the agent\u2019s reasoning and decision-making [1]\n- Tools: external functions or APIs the agent can use to take action [1]\n- Instructions: explicit guidelines and guardrails defining how the agent behaves [1]", "seconds": 6.518087863922119, "calls": 2, "input_tokens": 1142, "output_tokens": 371, "cost": 0.0035, "route": "OPENAI_DOCS"}

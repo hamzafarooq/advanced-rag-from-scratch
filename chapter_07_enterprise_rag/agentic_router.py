@@ -41,19 +41,25 @@ Question: {question}"""
 
 
 def route_query(question, model=ROUTER_MODEL, usage=None) -> dict:
-    sources = "\n".join(f"- {name}: {desc}" for name, desc in ROUTES.items())
-    text = chat(ROUTER_PROMPT.format(sources=sources, question=question), model, usage) or ""
+    sources = "\n".join(f"- {n}: {d}" for n, d in ROUTES.items())
+    prompt = ROUTER_PROMPT.format(sources=sources, question=question)
+    text = chat(prompt, model, usage) or ""
     start = text.find("{")
     try:
         if start < 0:
             raise json.JSONDecodeError("no JSON object", text, 0)
         decision, _ = json.JSONDecoder().raw_decode(text[start:])
     except json.JSONDecodeError:
-        return {"route": "WEB_SEARCH", "reason": f"unparseable router output: {text[:80]}"}
-    route = decision.get("route") if isinstance(decision, dict) else None
+        reason = f"unparseable router output: {text[:80]}"
+        return {"route": "WEB_SEARCH", "reason": reason}
+    route = None
+    if isinstance(decision, dict):
+        route = decision.get("route")
     if isinstance(route, str) and route.strip().upper() in ROUTES:
-        return {"route": route.strip().upper(), "reason": decision.get("reason", "")}
-    return {"route": "WEB_SEARCH", "reason": f"invalid route {route!r}"}
+        return {"route": route.strip().upper(),
+                "reason": decision.get("reason", "")}
+    reason = f"invalid route {route!r}"
+    return {"route": "WEB_SEARCH", "reason": reason}
 
 
 class EmbeddingRouter:

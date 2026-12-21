@@ -11,7 +11,7 @@ from __future__ import annotations
 import asyncio
 
 from agentic_router import grounded_answer, retrieve, route_query
-from query_rewriter import DECOMPOSE, decompose_query, rewrite_query
+from query_rewriter import DECOMPOSE_NO_DOCS, decompose_query, rewrite_query
 
 
 async def route_and_retrieve(sub_question, qdrant, encoder, usage, k):
@@ -21,7 +21,7 @@ async def route_and_retrieve(sub_question, qdrant, encoder, usage, k):
 
 
 async def answer(question, qdrant, encoder, cache=None, history=None, usage=None,
-                 k=4, parallel=True, decompose_prompt=DECOMPOSE):
+                 k=4, parallel=True, decompose_prompt=DECOMPOSE_NO_DOCS):
     # The same follow-up text can mean different things in different conversations.
     use_cache = cache is not None and not history and not cache.is_time_sensitive(question)
     if use_cache:

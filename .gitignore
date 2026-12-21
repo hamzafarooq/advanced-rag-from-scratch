@@ -67,4 +67,5 @@ chapter_06_rag/data/fetched.json
 
 # ch7 generated data (test sets stay tracked)
 chapter_07_enterprise_rag/data/qdrant/
-chapter_07_enterprise_rag/data/cache/
+chapter_07_enterprise_rag/data/cache/*
+!chapter_07_enterprise_rag/data/cache/verify/
